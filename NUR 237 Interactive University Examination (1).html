@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NUR 237: Microbiology & Infection Prevention – University Examination</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .option-card { transition: all 0.15s ease-in-out; }
+    .option-card:hover:not(.selected) { background-color: #f0fdfa; border-color: #5eead4; }
+    .nav-btn { transition: transform 0.1s ease, background-color 0.15s ease; }
+    .nav-btn:hover { transform: scale(1.05); }
+    /* Custom scrollbar for question grid and review */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ===================== HEADER ===================== -->
+  <header id="exam-header" class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-teal-500 flex items-center justify-center font-extrabold text-slate-900 text-sm shadow">
+          UCC
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight">NUR 237: Microbiology & Infection Prevention</h1>
+          <p class="text-[11px] text-slate-300">End-of-Semester University Examination &bull; 100 Questions</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <!-- Progress Pill -->
+        <div class="hidden md:flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-full text-xs">
+          <span class="text-slate-400">Answered:</span>
+          <span id="header-answered-count" class="font-bold text-teal-400">0</span>
+          <span class="text-slate-500">/ 100</span>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div id="timer-container" class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3.5 py-1.5 rounded-xl font-mono text-base sm:text-lg font-bold tracking-wider">
+          <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="timer-display">100:00</span>
+        </div>
+
+        <!-- Toggle Navigator (Mobile) -->
+        <button id="toggle-nav-btn" onclick="toggleNavigator()" class="lg:hidden bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">
+          Grid
+        </button>
+
+        <!-- Submit Exam Button -->
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold shadow transition">
+          Submit
+        </button>
+      </div>
+    </div>
+    <!-- Thin progress bar -->
+    <div class="w-full bg-slate-800 h-1.5">
+      <div id="exam-progress-bar" class="bg-teal-400 h-1.5 transition-all duration-300" style="width: 1%;"></div>
+    </div>
+  </header>
+
+  <!-- ===================== START SCREEN / LOBBY ===================== -->
+  <main id="start-screen" class="flex-1 flex items-center justify-center p-4 sm:p-8">
+    <div class="max-w-4xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+      <!-- Top Banner -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 text-white p-8 sm:p-10">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-300 text-xs font-semibold uppercase tracking-wider">
+            University of Cape Coast &bull; School of Nursing & Midwifery
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+          NUR 237: Microbiology and Infection Prevention
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+          Comprehensive Interactive University-Level Examination strictly aligned with the UCC NUR 237 lecture slides, clinical microbiology notes, and course outline.
+        </p>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 sm:p-10 space-y-6">
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+            <div class="text-2xl font-extrabold text-slate-900">100</div>
+            <div class="text-xs text-slate-500 font-medium mt-1">Multiple-Choice Qs</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+            <div class="text-2xl font-extrabold text-teal-600">100 min</div>
+            <div class="text-xs text-slate-500 font-medium mt-1">Timed Examination</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+            <div class="text-2xl font-extrabold text-slate-900">7</div>
+            <div class="text-xs text-slate-500 font-medium mt-1">Core Syllabus Topics</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+            <div class="text-2xl font-extrabold text-emerald-600">Auto</div>
+            <div class="text-xs text-slate-500 font-medium mt-1">Marking & Rationales</div>
+          </div>
+        </div>
+
+        <!-- Topic Breakdown Badges -->
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Examination Topic Blueprint</h2>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 border border-blue-200 text-xs font-semibold">Microbial Transmission & Infections (18)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-semibold">Bacterial Cell Structure & Function (20)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-800 border border-purple-200 text-xs font-semibold">Pathogenesis, Toxins & Host Defense (15)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold">Antimicrobial Agents & Resistance (15)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">Vaccines, Immunization & Ghana EPI (10)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">Lab Diagnosis, Specimen & Microscopy (10)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 text-xs font-semibold">Infection Prevention & Hospital Hygiene (12)</span>
+          </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2 text-sm text-slate-700">
+          <h3 class="font-bold text-slate-900">Examination Instructions</h3>
+          <ul class="list-disc list-inside space-y-1.5 text-slate-600">
+            <li>Each question has <strong>four options (A, B, C, D)</strong> with only <strong>one correct answer</strong>.</li>
+            <li>Includes direct recall, clinical nursing scenarios, <strong>I, II, III, IV</strong> combination items, and epidemiological/quantitative calculations.</li>
+            <li>The countdown timer runs for <strong>100 minutes</strong>; the examination auto-submits when time expires.</li>
+            <li>You may flag questions for review and jump between any questions (1–100) using the Question Navigator.</li>
+            <li>Upon submission, you will receive a full score report, topic performance breakdown, and detailed rationales for every question.</li>
+          </ul>
+        </div>
+
+        <!-- Start Action -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <div class="text-xs text-slate-500">
+            Resource Faculty: Prof. D. Obiri-Yeboah, Prof. S. V. Nuvor, Dr. F. Pappoe, Dr. R. O. Saahene, Mr. E. K. Obboh, Dr. K. Dankwa
+          </div>
+          <button onclick="startExam()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-teal-600 hover:bg-teal-500 active:bg-teal-700 text-white font-bold text-base shadow-lg shadow-teal-600/20 transition flex items-center justify-center gap-2">
+            Start Examination
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== EXAM INTERFACE ===================== -->
+  <div id="exam-screen" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Left / Main Question Panel -->
+    <section class="lg:col-span-8 xl:col-span-9 bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden flex flex-col">
+      <!-- Question Header -->
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="q-number-badge" class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">
+            Question 1 of 100
+          </span>
+          <span id="q-topic-badge" class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold">
+            Topic
+          </span>
+        </div>
+        <button id="flag-btn" onclick="toggleFlag()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-700 text-xs font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+          </svg>
+          <span id="flag-btn-text">Flag for Review</span>
+        </button>
+      </div>
+
+      <!-- Question Stem & Options -->
+      <div class="p-6 sm:p-8 flex-1 space-y-6">
+        <div id="q-stem" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed whitespace-pre-line"></div>
+        <div id="q-options" class="space-y-3"></div>
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+        <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Previous
+        </button>
+
+        <button onclick="clearAnswer()" class="text-xs text-slate-500 hover:text-rose-600 font-medium underline underline-offset-2">
+          Clear selection
+        </button>
+
+        <button id="next-btn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center gap-1.5">
+          Next
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Question Navigator Grid -->
+    <aside id="navigator-sidebar" class="hidden lg:block lg:col-span-4 xl:col-span-3 bg-white rounded-3xl shadow-md border border-slate-200 p-5 sticky top-24">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold text-slate-900">Question Navigator</h2>
+        <button onclick="toggleNavigator()" class="lg:hidden text-xs text-slate-500 hover:text-slate-800">Close</button>
+      </div>
+      <!-- Legend -->
+      <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 mb-4 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-900 inline-block"></span> Current</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-teal-500 inline-block"></span> Answered</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Flagged</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unanswered</div>
+      </div>
+
+      <!-- 1–100 Grid -->
+      <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[55vh] overflow-y-auto pr-1"></div>
+
+      <button onclick="openSubmitModal()" class="mt-5 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition">
+        Submit Examination
+      </button>
+    </aside>
+  </div>
+
+  <!-- ===================== SUBMIT CONFIRMATION MODAL ===================== -->
+  <div id="submit-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Submit Examination?</h3>
+          <p class="text-xs text-slate-500">Please review your progress before final submission.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+          <div id="modal-answered" class="text-xl font-extrabold text-teal-700">0</div>
+          <div class="text-[11px] font-semibold text-teal-600">Answered</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div id="modal-unanswered" class="text-xl font-extrabold text-slate-700">100</div>
+          <div class="text-[11px] font-semibold text-slate-500">Unanswered</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+          <div id="modal-flagged" class="text-xl font-extrabold text-amber-700">0</div>
+          <div class="text-[11px] font-semibold text-amber-600">Flagged</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closeSubmitModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-semibold">
+          Continue Exam
+        </button>
+        <button onclick="submitExam()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow">
+          Confirm & Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RESULTS & REPORT SCREEN ===================== -->
+  <div id="results-screen" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <!-- Score Banner -->
+    <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-300 text-xs font-semibold uppercase tracking-wider">
+            Official Examination Report
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-3">NUR 237: Microbiology & Infection Prevention</h1>
+          <p id="report-time-taken" class="text-slate-300 text-sm mt-1">Time Taken: --:--</p>
+        </div>
+        <div class="flex items-center gap-5 bg-white/10 backdrop-blur rounded-2xl p-5 border border-white/10">
+          <div class="text-center">
+            <div id="report-percentage" class="text-4xl sm:text-5xl font-extrabold text-teal-300">0%</div>
+            <div class="text-xs text-slate-300 mt-1">Final Score</div>
+          </div>
+          <div class="w-px h-12 bg-white/20"></div>
+          <div class="text-center">
+            <div id="report-grade" class="text-4xl sm:text-5xl font-extrabold text-white">F</div>
+            <div class="text-xs text-slate-300 mt-1">UCC Grade</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breakdown Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/10">
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+          <div id="report-correct" class="text-2xl font-bold text-emerald-300">0</div>
+          <div class="text-xs text-slate-300">Correct</div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+          <div id="report-incorrect" class="text-2xl font-bold text-rose-300">0</div>
+          <div class="text-xs text-slate-300">Incorrect</div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+          <div id="report-unanswered" class="text-2xl font-bold text-slate-200">0</div>
+          <div class="text-xs text-slate-300">Unanswered</div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+          <div class="text-2xl font-bold text-white">100</div>
+          <div class="text-xs text-slate-300">Total Questions</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Topic Performance Breakdown -->
+    <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Topic Performance Breakdown</h2>
+          <p class="text-sm text-slate-500">Diagnostic analysis identifying strong (≥70%), moderate (50–69%), and weak (&lt;50%) areas.</p>
+        </div>
+        <button onclick="retakeExam()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">
+          Retake Examination
+        </button>
+      </div>
+      <div id="weak-topics-alert" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 text-sm"></div>
+      <div id="topic-breakdown-list" class="space-y-4"></div>
+    </div>
+
+    <!-- Complete Answer & Rationale Review -->
+    <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Complete Answer & Rationale Review</h2>
+          <p class="text-sm text-slate-500">Detailed explanations for the correct answer and why each distractor is incorrect.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="filter-topic" onchange="renderReview()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white text-slate-700">
+            <option value="ALL">All Topics</option>
+          </select>
+          <select id="filter-status" onchange="renderReview()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white text-slate-700">
+            <option value="ALL">All Questions</option>
+            <option value="correct">Correct Only</option>
+            <option value="incorrect">Incorrect Only</option>
+            <option value="unanswered">Unanswered Only</option>
+          </select>
+        </div>
+      </div>
+      <div id="review-list" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ===================== JAVASCRIPT: DATA & LOGIC ===================== -->
+  <script>
+    // Helper to reduce boilerplate while keeping every question 100% complete & unique
+    const topics = [
+      "Microbial Transmission & Infections",
+      "Bacterial Cell Structure & Function",
+      "Pathogenesis, Toxins & Host Defense",
+      "Antimicrobial Agents & Resistance",
+      "Vaccines, Immunization & Ghana EPI",
+      "Lab Diagnosis, Specimen & Microscopy",
+      "Infection Prevention & Hospital Hygiene"
+    ];
+
+    /**
+     * Complete bank of 100 unique, university-level MCQs for NUR 237.
+     * Format: { id, topic, q, options: {A,B,C,D}, answer, explanation, wrong: {A?,B?,C?,D?} }
+     */
+    const questions = [
+      // ==================== TOPIC 1: MICROBIAL TRANSMISSION & INFECTIONS (18 Qs) ====================
+      {
+        id: 1,
+        topic: topics[0],
+        q: "A 24-year-old student nurse develops a fever, sore throat, and cough 2 days after caring for a patient who coughed without a mask at a distance of 45 cm. Which mode of microbial transmission best explains this infection?",
+        options: {
+          A: "Indirect vector-borne transmission",
+          B: "Direct droplet spread",
+          C: "Indirect fomite transmission",
+          D: "Vertical transplacental transmission"
+        },
+        answer: "B",
+        explanation: "Droplet spread is a form of direct transmission occurring when saliva and respiratory droplets are expelled by coughing, sneezing, talking, or spitting within approximately 30–60 cm from source to host.",
+        wrong: {
+          A: "Vector-borne transmission requires a living intermediary such as a mosquito, tick, flea, or snail.",
+          C: "Fomites are inanimate objects (e.g., towels, door handles), whereas this exposure was direct respiratory droplets.",
+          D: "Vertical transmission occurs from mother to child across the placenta."
+        }
+      },
+      {
+        id: 2,
+        topic: topics[0],
+        q: "Which of the following pathogens belong to the TORCH group capable of vertical (mother-to-child) transplacental transmission?\n\nI. Toxoplasma gondii\nII. Rubella virus\nIII. Cytomegalovirus (CMV)\nIV. Herpes simplex virus",
+        options: {
+          A: "I and II only",
+          B: "I, II, and III only",
+          C: "II, III, and IV only",
+          D: "I, II, III, and IV"
+        },
+        answer: "D",
+        explanation: "All four listed agents (Toxoplasma, Rubella virus, Cytomegalovirus, and Herpes virus) are classic components of the TORCH complex transmitted vertically across the placenta, capable of causing embryonic anomalies.",
+        wrong: {
+          A: "Omits CMV and Herpes virus, both of which are core TORCH pathogens.",
+          B: "Omits Herpes virus (the 'H' in TORCH).",
+          C: "Omits Toxoplasma (the 'T' in TORCH)."
+        }
+      },
+      {
+        id: 3,
+        topic: topics[0],
+        q: "In a coastal community of 2,500 residents, 75 new cases of cholera occur during a 2-week outbreak linked to a contaminated borehole. What is the attack rate of cholera in this community?",
+        options: {
+          A: "1.5%",
+          B: "3.0%",
+          C: "6.0%",
+          D: "33.3%"
+        },
+        answer: "B",
+        explanation: "Attack rate = (Number of new cases during the outbreak ÷ Total population at risk) × 100 = (75 ÷ 2,500) × 100 = 3.0%.",
+        wrong: {
+          A: "1.5% would correspond to only 37.5 cases out of 2,500.",
+          C: "6.0% would correspond to 150 cases out of 2,500.",
+          D: "33.3% erroneously divides 2,500 by 75 instead of 75 by 2,500."
+        }
+      },
+      {
+        id: 4,
+        topic: topics[0],
+        q: "A child playing barefoot in contaminated soil is at direct risk of acquiring which of the following soil-associated infections?\n\nI. Hookworm larvae\nII. Tetanus (Clostridium tetani)\nIII. Toxoplasma gondii\nIV. Vibrio cholerae",
+        options: {
+          A: "I and II only",
+          B: "I, II, and III only",
+          C: "II and IV only",
+          D: "I, II, III, and IV"
+        },
+        answer: "B",
+        explanation: "The NUR 237 lecture slides specifically identify Toxoplasma, hookworm larvae, and tetanus as infections acquired via contact with infected soil (playing, gardening, etc.). Cholera is primarily water- and food-borne.",
+        wrong: {
+          A: "Excludes Toxoplasma, which can be acquired from soil contaminated with cat feces.",
+          C: "Incorrectly includes cholera as soil-borne and excludes hookworm and Toxoplasma.",
+          D: "Cholera is classically transmitted by contaminated food and water, not direct soil contact."
+        }
+      },
+      {
+        id: 5,
+        topic: topics[0],
+        q: "Which of the following is the BEST example of an inanimate object acting as a fomite in a hospital ward?",
+        options: {
+          A: "Female Anopheles mosquito",
+          B: "Contaminated shared bath towel",
+          C: "Freshwater snail in a stream",
+          D: "Aerosolized respiratory droplet"
+        },
+        answer: "B",
+        explanation: "Fomites are inanimate objects contaminated with infectious secretions—such as towels, napkins, handkerchiefs, and door handles—that mediate indirect transmission.",
+        wrong: {
+          A: "A mosquito is a living biological vector, not a fomite.",
+          C: "A snail is a living intermediate host/vector.",
+          D: "Respiratory droplets expelled directly from a host represent droplet spread."
+        }
+      },
+      {
+        id: 6,
+        topic: topics[0],
+        q: "A patient has been living with an undiagnosed infection for 8 months characterized by mild, recurrent, and progressive symptoms. How should this infection be classified?",
+        options: {
+          A: "Acute infection",
+          B: "Local acute infection",
+          C: "Chronic infection",
+          D: "Primary transient infection"
+        },
+        answer: "C",
+        explanation: "A chronic infection persists for a longer duration—specifically more than 6 months—and is often mild, recurrent, or progressive.",
+        wrong: {
+          A: "Acute infections develop suddenly with severe symptoms and last a short time (a few days to 2–3 weeks).",
+          B: "This does not describe an 8-month persistent course.",
+          D: "Transient infections resolve quickly rather than persisting over 6 months."
+        }
+      },
+      {
+        id: 7,
+        topic: topics[0],
+        q: "Which statement accurately distinguishes an asymptomatic infection from a symptomatic infection?",
+        options: {
+          A: "Asymptomatic hosts cannot transmit the pathogen to others.",
+          B: "Symptomatic hosts show no clinical signs of tissue damage.",
+          C: "Asymptomatic hosts are infected but show no clinical symptoms and can serve as carriers.",
+          D: "Asymptomatic infections always resolve without entering the host."
+        },
+        answer: "C",
+        explanation: "In an asymptomatic infection, the pathogen has entered and established in the host without producing clinical signs, allowing the person to act as a carrier and silently transmit the infection.",
+        wrong: {
+          A: "Asymptomatic carriers are a major source of transmission in communities and hospitals.",
+          B: "Symptomatic infections explicitly manifest clinical signs and symptoms from tissue damage or immune response.",
+          D: "Infection by definition requires entry, establishment, and multiplication inside the host."
+        }
+      },
+      {
+        id: 8,
+        topic: topics[0],
+        q: "During a ward round, a nurse differentiates local from systemic infections. Which pair is correctly matched?",
+        options: {
+          A: "Local: sepsis; Systemic: urinary tract infection",
+          B: "Local: skin abscess; Systemic: bacteremia spreading via blood and lymph",
+          C: "Local: multi-organ failure; Systemic: gastritis",
+          D: "Local: viremia; Systemic: focal furuncle"
+        },
+        answer: "B",
+        explanation: "Local infections are confined to a specific site (e.g., gastritis, skin abscess, UTI), whereas systemic infections involve spread of pathogens or their toxins throughout the body via blood or lymph, affecting multiple organs.",
+        wrong: {
+          A: "Sepsis is systemic, while uncomplicated UTI is typically local.",
+          C: "Multi-organ failure is systemic; gastritis is local.",
+          D: "Viremia is systemic; a focal furuncle is local."
+        }
+      },
+      {
+        id: 9,
+        topic: topics[0],
+        q: "An HIV-positive patient with weakened immunity develops oral candidiasis (thrush) months after primary HIV infection. In terms of infection sequence, oral candidiasis represents a:",
+        options: {
+          A: "Primary infection",
+          B: "Secondary / opportunistic infection",
+          C: "Vertical infection",
+          D: "Fomite-borne infection"
+        },
+        answer: "B",
+        explanation: "A secondary infection occurs during or after a primary infection, often because host immunity is weakened. Oral candidiasis in HIV is the classic textbook example highlighted in the slides.",
+        wrong: {
+          A: "The primary infection is the initial infection in a previously healthy host (HIV in this case).",
+          C: "Vertical transmission occurs from mother to child across the placenta.",
+          D: "Candida is part of normal flora/opportunistic in immunosuppressed hosts, not primarily fomite-acquired here."
+        }
+      },
+      {
+        id: 10,
+        topic: topics[0],
+        q: "Which of the following are classified under INDIRECT transmission of microbes?\n\nI. Food- and water-borne cholera\nII. Female Anopheles mosquito transmitting malaria\nIII. Door handles contaminated with secretions\nIV. Kissing and sexual intercourse",
+        options: {
+          A: "I and II only",
+          B: "I, II, and III only",
+          C: "II, III, and IV only",
+          D: "I, III, and IV only"
+        },
+        answer: "B",
+        explanation: "Indirect transmission occurs via intermediaries: food/water (I), living vectors like mosquitoes (II), and fomites like door handles (III). Kissing and sexual intercourse (IV) are direct contact transmission.",
+        wrong: {
+          A: "Excludes fomites (III), which are clearly indirect transmission.",
+          C: "Incorrectly includes kissing and sexual intercourse, which are direct contact.",
+          D: "Excludes vector-borne transmission (II) and incorrectly includes direct contact (IV)."
+        }
+      },
+      {
+        id: 11,
+        topic: topics[0],
+        q: "In a university hostel of 400 students, 160 students share unventilated rooms and 40 of them develop COVID-19. Among the 240 students in well-ventilated rooms, 12 develop COVID-19. What is the ratio of the attack rate in overcrowded rooms to that in well-ventilated rooms?",
+        options: {
+          A: "2 : 1",
+          B: "3 : 1",
+          C: "5 : 1",
+          D: "10 : 1"
+        },
+        answer: "C",
+        explanation: "Overcrowded attack rate = 40/160 = 25%. Well-ventilated attack rate = 12/240 = 5%. Ratio = 25% : 5% = 5 : 1.",
+        wrong: {
+          A: "Underestimates the risk ratio by failing to calculate both proportions accurately.",
+          B: "25% ÷ 5% equals 5, not 3.",
+          D: "Double the true ratio."
+        }
+      },
+      {
+        id: 12,
+        topic: topics[0],
+        q: "Which of the following is NOT normally listed among the viral agents of the vertical transmission (TORCH / mother-to-child) group covered in NUR 237?",
+        options: {
+          A: "Rubella virus",
+          B: "Hepatitis B and C viruses",
+          C: "HIV",
+          D: "Vibrio cholerae"
+        },
+        answer: "D",
+        explanation: "Vibrio cholerae is a water- and food-borne bacterium causing acute diarrheal disease, not a transplacental TORCH agent.",
+        wrong: {
+          A: "Rubella virus is the 'R' in TORCH.",
+          B: "Hepatitis B and C are explicitly listed alongside TORCH in the lecture slides.",
+          C: "HIV is explicitly listed as a vertically transmitted pathogen in the slides."
+        }
+      },
+      {
+        id: 13,
+        topic: topics[0],
+        q: "A nursing officer defines 'infection' during a clinical orientation. Which definition is MOST accurate according to NUR 237?",
+        options: {
+          A: "The inevitable death of host tissues following exposure to a virus",
+          B: "The entry, establishment/survival, and multiplication of pathogens in a host, which may or may not result in disease",
+          C: "The presence of high fever and purulent discharge in a hospital ward",
+          D: "The sterilization of mucous membranes by antibiotics"
+        },
+        answer: "B",
+        explanation: "Infection is strictly defined as the entry, establishment/survival, and multiplication of pathogens in the body of a host, which may or may not result in overt disease.",
+        wrong: {
+          A: "Many infections are asymptomatic and do not cause tissue death.",
+          C: "Fever and pus describe a symptomatic inflammatory response, not the baseline definition of infection.",
+          D: "Antibiotics treat bacterial infections; they do not define infection."
+        }
+      },
+      {
+        id: 14,
+        topic: topics[0],
+        q: "During a measles-like outbreak survey of 500 children, 50 currently have active illness (existing + new cases). What is the point prevalence proportion?",
+        options: {
+          A: "0.05 (5%)",
+          B: "0.10 (10%)",
+          C: "0.20 (20%)",
+          D: "0.50 (50%)"
+        },
+        answer: "B",
+        explanation: "Point prevalence = Total existing cases ÷ Total population = 50 ÷ 500 = 0.10 (10%).",
+        wrong: {
+          A: "5% would be 25 cases out of 500.",
+          C: "20% would be 100 cases out of 500.",
+          D: "50% would be 250 cases out of 500."
+        }
+      },
+      {
+        id: 15,
+        topic: topics[0],
+        q: "Which of the following living organisms are listed in the lecture slides as vectors capable of indirect transmission?\n\nI. Female Anopheles mosquitoes\nII. Ticks and fleas\nIII. Snails\nIV. Flies",
+        options: {
+          A: "I and II only",
+          B: "I, II, and IV only",
+          C: "I, III, and IV only",
+          D: "I, II, III, and IV"
+        },
+        answer: "D",
+        explanation: "The NUR 237 vector-borne transmission slide explicitly mentions flies, female Anopheles mosquitoes, ticks, fleas, fish, and snails.",
+        wrong: {
+          A: "Omits snails and flies.",
+          B: "Omits snails (intermediate host for schistosomiasis).",
+          C: "Omits ticks and fleas."
+        }
+      },
+      {
+        id: 16,
+        topic: topics[0],
+        q: "Overcrowding in a dormitory significantly increases the spread of tuberculosis and whooping cough primarily because it facilitates:",
+        options: {
+          A: "Direct contact via contaminated soil",
+          B: "Short-range droplet spread (30–60 cm) between infected and susceptible hosts",
+          C: "Vector multiplication inside mattresses",
+          D: "Vertical transmission among roommates"
+        },
+        answer: "B",
+        explanation: "Overcrowding keeps individuals within the 30–60 cm droplet transmission zone, dramatically raising exposure to respiratory pathogens like TB, pertussis (whooping cough), and COVID-19.",
+        wrong: {
+          A: "TB and whooping cough are not soil-transmitted.",
+          C: "Neither TB nor whooping cough is vector-borne.",
+          D: "Roommates cannot transmit infections vertically."
+        }
+      },
+      {
+        id: 17,
+        topic: topics[0],
+        q: "Which of the following acute infections can be severe or life-threatening and requires prompt treatment rather than simply resolving spontaneously?",
+        options: {
+          A: "Mild common cold",
+          B: "Severe malaria and cholera",
+          C: "Uncomplicated transient colonization",
+          D: "Asymptomatic carriage"
+        },
+        answer: "B",
+        explanation: "While some acute infections (e.g., common cold) are self-limiting, severe acute infections like severe malaria and cholera can rapidly be life-threatening and require urgent medical management.",
+        wrong: {
+          A: "The common cold is generally mild and self-resolving.",
+          C: "Transient colonization does not cause severe acute disease.",
+          D: "Asymptomatic carriage produces no clinical illness."
+        }
+      },
+      {
+        id: 18,
+        topic: topics[0],
+        q: "If 18 patients out of 300 admitted to a rural clinic die from cholera during an epidemic, what is the Case Fatality Rate (CFR)?",
+        options: {
+          A: "3%",
+          B: "6%",
+          C: "12%",
+          D: "18%"
+        },
+        answer: "B",
+        explanation: "Case Fatality Rate = (Deaths from disease ÷ Number of diagnosed cases) × 100 = (18 ÷ 300) × 100 = 6%.",
+        wrong: {
+          A: "3% corresponds to 9 deaths in 300 cases.",
+          C: "12% corresponds to 36 deaths in 300 cases.",
+          D: "18% ignores dividing by 300."
+        }
+      },
+
+      // ==================== TOPIC 2: BACTERIAL CELL STRUCTURE & FUNCTION (20 Qs) ====================
+      {
+        id: 19,
+        topic: topics[1],
+        q: "Which of the following structures are ABSENT in prokaryotic bacterial cells?\n\nI. True membrane-bound nucleus\nII. Mitochondria\nIII. Golgi apparatus and endoplasmic reticulum\nIV. 70S ribosomes",
+        options: {
+          A: "I and II only",
+          B: "I, II, and III only",
+          C: "II, III, and IV only",
+          D: "I, II, III, and IV"
+        },
+        answer: "B",
+        explanation: "Prokaryotes lack a nuclear membrane/true nucleus, mitochondria, Golgi bodies, and ER. They DO contain 70S ribosomes free in the cytoplasm.",
+        wrong: {
+          A: "Omits Golgi and ER, which are also absent in bacteria.",
+          C: "70S ribosomes are present in bacteria; it is 80S ribosomes that are eukaryotic.",
+          D: "Incorrectly states 70S ribosomes are absent."
+        }
+      },
+      {
+        id: 20,
+        topic: topics[1],
+        q: "Which bacteria are obligate intracellular organisms and therefore cannot maintain independent metabolic existence outside a host cell?",
+        options: {
+          A: "Escherichia coli and Vibrio cholerae",
+          B: "Chlamydia and Rickettsia",
+          C: "Staphylococcus and Streptococcus",
+          D: "Bacillus and Clostridium"
+        },
+        answer: "B",
+        explanation: "While most bacteria are capable of independent metabolic existence and growth, Chlamydia and Rickettsia are obligate intracellular exceptions.",
+        wrong: {
+          A: "Both are free-living enteric/aquatic bacilli capable of growing on lab media.",
+          C: "Both are common extracellular cocci.",
+          D: "Both are free-living spore-forming rods."
+        }
+      },
+      {
+        id: 21,
+        topic: topics[1],
+        q: "A bacterial culture is observed under the microscope as spherical cells arranged in grape-like clusters. How are they classified?",
+        options: {
+          A: "Diplococci",
+          B: "Streptococci",
+          C: "Staphylococci",
+          D: "Spirochetes"
+        },
+        answer: "C",
+        explanation: "Cocci in clusters are Staphylococci; cocci in chains are Streptococci; cocci in pairs are Diplococci.",
+        wrong: {
+          A: "Diplococci occur in pairs.",
+          B: "Streptococci occur in chains.",
+          D: "Spirochetes are spiral-shaped, not spherical."
+        }
+      },
+      {
+        id: 22,
+        topic: topics[1],
+        q: "Which flagella arrangement is CORRECTLY matched with its example from the bacterial cell lecture?",
+        options: {
+          A: "Monotrichous — Escherichia coli",
+          B: "Peritrichous — Vibrio cholerae",
+          C: "Lophotrichous — Bartonella bacilliformis",
+          D: "Amphitrichous — Staphylococcus aureus"
+        },
+        answer: "C",
+        explanation: "Bartonella bacilliformis has a tuft of flagella at one pole (lophotrichous). V. cholerae is monotrichous, Spirillum serpens is amphitrichous, and E. coli is peritrichous.",
+        wrong: {
+          A: "E. coli is peritrichous (flagella all around).",
+          B: "V. cholerae is monotrichous (single polar flagellum).",
+          D: "Cocci such as S. aureus rarely have flagella."
+        }
+      },
+      {
+        id: 23,
+        topic: topics[1],
+        q: "When flagella are mechanically sheared from a motile bacterium, the cell remains viable but temporarily non-motile. Which antibiotic specifically blocks regeneration of new flagella?",
+        options: {
+          A: "Penicillin",
+          B: "Chloramphenicol",
+          C: "Vancomycin",
+          D: "Polymyxin"
+        },
+        answer: "B",
+        explanation: "As noted in the lecture slides, the protein synthesis inhibitor chloramphenicol blocks the regeneration of flagella (flagellin protein).",
+        wrong: {
+          A: "Penicillin inhibits cell wall peptidoglycan synthesis.",
+          C: "Vancomycin inhibits cell wall synthesis in Gram-positive bacteria.",
+          D: "Polymyxin disrupts the cytoplasmic membrane."
+        }
+      },
+      {
+        id: 24,
+        topic: topics[1],
+        q: "Which statement correctly describes bacterial pili (fimbriae)?",
+        options: {
+          A: "They are composed of flagellin and rotate to propel bacteria.",
+          B: "They occur almost exclusively on Gram-negative bacteria and act as adhesins/colonization factors.",
+          C: "They are thick polysaccharide capsules preventing phagocytosis.",
+          D: "They are dormant structures resistant to boiling for >1 hour."
+        },
+        answer: "B",
+        explanation: "Pili are thin, rigid, hair-like protein (pilin) appendages found almost exclusively on Gram-negative bacteria. Common pili mediate adherence to epithelial cells (colonization factors), while sex pili mediate conjugation.",
+        wrong: {
+          A: "That describes flagella, not pili.",
+          C: "That describes capsules.",
+          D: "That describes bacterial endospores."
+        }
+      },
+      {
+        id: 25,
+        topic: topics[1],
+        q: "The capsule of Bacillus anthracis is unique among the major encapsulated pathogens because it is composed of:",
+        options: {
+          A: "Polyribosephosphate",
+          B: "Hyaluronic acid",
+          C: "γ-Glutamyl polypeptide",
+          D: "Sialic acid polymers"
+        },
+        answer: "C",
+        explanation: "While most bacterial capsules are polysaccharides, Bacillus anthracis has a polypeptide capsule composed of γ-glutamyl polypeptide (poly-D-glutamic acid).",
+        wrong: {
+          A: "Polyribosephosphate is the capsule of Haemophilus influenzae.",
+          B: "Hyaluronic acid is the capsule of Group A Streptococcus.",
+          D: "Sialic acid polymers make up Neisseria meningitidis groups B and C capsules."
+        }
+      },
+      {
+        id: 26,
+        topic: topics[1],
+        q: "What is the primary virulence function of a bacterial capsule?",
+        options: {
+          A: "Generating ATP via the electron transport chain",
+          B: "Conferring resistance to phagocytosis by host immune cells",
+          C: "Synthesizing peptidoglycan cross-links",
+          D: "Transferring resistance plasmids during conjugation"
+        },
+        answer: "B",
+        explanation: "Capsules are outermost viscous gel layers that confer resistance to phagocytosis, protecting encapsulated pathogens against host defenses.",
+        wrong: {
+          A: "ATP generation occurs at the plasma membrane.",
+          C: "Peptidoglycan cross-linking is performed by transpeptidases.",
+          D: "Plasmid transfer is mediated by sex pili."
+        }
+      },
+      {
+        id: 27,
+        topic: topics[1],
+        q: "Which bacterium naturally LACKS a cell wall and contains sterols in its plasma membrane?",
+        options: {
+          A: "Mycobacterium tuberculosis",
+          B: "Mycoplasma species",
+          C: "Streptococcus pneumoniae",
+          D: "Escherichia coli"
+        },
+        answer: "B",
+        explanation: "Bacterial plasma membranes generally lack sterols, with the notable exception of Mycoplasma, which has no cell wall and incorporates sterols for membrane stability.",
+        wrong: {
+          A: "Mycobacteria have a modified, waxy acid-fast Gram-positive cell wall.",
+          C: "S. pneumoniae has a thick Gram-positive peptidoglycan cell wall.",
+          D: "E. coli has a Gram-negative cell wall with an outer membrane."
+        }
+      },
+      {
+        id: 28,
+        topic: topics[1],
+        q: "Place the steps of the Gram stain (invented by Hans Christian Gram) in the CORRECT chronological order:\n\nI. Safranin counterstain\nII. Crystal violet primary stain\nIII. Decolorization\nIV. Iodine treatment (mordant)",
+        options: {
+          A: "II → IV → III → I",
+          B: "II → III → IV → I",
+          C: "IV → II → III → I",
+          D: "I → II → III → IV"
+        },
+        answer: "A",
+        explanation: "After fixation, the Gram stain sequence is: Crystal violet (II) → Iodine mordant (IV) → Decolorization with alcohol/acetone (III) → Safranin counterstain (I).",
+        wrong: {
+          B: "Iodine must be applied before decolorization to fix the crystal violet complex.",
+          C: "Crystal violet must be applied before iodine.",
+          D: "Safranin is the final counterstain, not the first step."
+        }
+      },
+      {
+        id: 29,
+        topic: topics[1],
+        q: "Peptidoglycan is a polymer unique to bacteria composed of alternating sugar units cross-linked by short peptides. The two alternating sugars are:",
+        options: {
+          A: "Glucose and fructose",
+          B: "N-acetylglucosamine (NAG) and N-acetylmuramic acid (NAM)",
+          C: "Lipid A and O-polysaccharide",
+          D: "Teichoic acid and lipoteichoic acid"
+        },
+        answer: "B",
+        explanation: "Peptidoglycan consists of NAG and NAM cross-linked by amino acid chains containing D-amino acids (which are resistant to host enzymatic breakdown).",
+        wrong: {
+          A: "Glucose and fructose are common eukaryotic dietary sugars.",
+          C: "Lipid A and O-polysaccharide are components of Gram-negative LPS.",
+          D: "Teichoic acids are accessory polymers found only in Gram-positive walls."
+        }
+      },
+      {
+        id: 30,
+        topic: topics[1],
+        q: "Which cell-wall component is found EXCLUSIVELY in Gram-positive bacteria and serves as an antigenic determinant for serologic identification?",
+        options: {
+          A: "Lipopolysaccharide (LPS)",
+          B: "Teichoic and lipoteichoic acids",
+          C: "Porin channels",
+          D: "Periplasmic space"
+        },
+        answer: "B",
+        explanation: "Teichoic acid (anchored to peptidoglycan) and lipoteichoic acid (anchored to the plasma membrane) occur only in Gram-positive cell walls and act as antigenic determinants and phage receptors.",
+        wrong: {
+          A: "LPS is characteristic of Gram-negative outer membranes.",
+          C: "Porins are transmembrane proteins in the Gram-negative outer membrane.",
+          D: "The periplasmic space lies between the inner and outer membranes of Gram-negative bacteria."
+        }
+      },
+      {
+        id: 31,
+        topic: topics[1],
+        q: "The endotoxic, fever-causing (pyrogenic), and shock-inducing properties of Gram-negative lipopolysaccharide (LPS) reside largely in the:",
+        options: {
+          A: "O-polysaccharide",
+          B: "Core polysaccharide",
+          C: "Lipid A component",
+          D: "Peptidoglycan layer"
+        },
+        answer: "C",
+        explanation: "LPS (endotoxin) consists of Lipid A, core polysaccharide, and O-antigen. Lipid A is the toxic moiety responsible for fever, endotoxic shock, and macrophage/complement activation.",
+        wrong: {
+          A: "O-polysaccharide is the antigenic surface component used for serotyping.",
+          B: "Core polysaccharide links Lipid A to the O-antigen.",
+          D: "Peptidoglycan gives structural rigidity, not endotoxic shock."
+        }
+      },
+      {
+        id: 32,
+        topic: topics[1],
+        q: "Which Gram-positive bacterium is a notable EXCEPTION reported in the slides as containing an authentic lipopolysaccharide (LPS)?",
+        options: {
+          A: "Staphylococcus aureus",
+          B: "Listeria monocytogenes",
+          C: "Bacillus subtilis",
+          D: "Streptococcus pyogenes"
+        },
+        answer: "B",
+        explanation: "The lecture notes explicitly highlight that Listeria monocytogenes, a Gram-positive organism, has been found to contain an authentic LPS.",
+        wrong: {
+          A: "S. aureus does not contain LPS.",
+          C: "B. subtilis is a standard Gram-positive bacillus without LPS.",
+          D: "S. pyogenes lacks LPS."
+        }
+      },
+      {
+        id: 33,
+        topic: topics[1],
+        q: "Which intracellular bacterial structure lacks a limiting nuclear membrane, contains circular haploid DNA, and can be visualized under light microscopy using Feulgen staining?",
+        options: {
+          A: "Mesosome",
+          B: "Nucleoid",
+          C: "Metachromatic granule",
+          D: "Plasmid"
+        },
+        answer: "B",
+        explanation: "The bacterial nucleoid contains the single circular chromosome (complexed with polyamines and Mg²⁺ rather than histones) and is visualized with Feulgen stain.",
+        wrong: {
+          A: "Mesosomes are invaginations of the plasma membrane prominent in Gram-positive bacteria.",
+          C: "Metachromatic granules are metabolic reserve inclusions (polymetaphosphate).",
+          D: "Plasmids are small extrachromosomal circular DNA molecules."
+        }
+      },
+      {
+        id: 34,
+        topic: topics[1],
+        q: "Which spore-forming bacterium is specifically used for the QUALITY CONTROL of heat sterilization equipment (autoclaves)?",
+        options: {
+          A: "Bacillus anthracis",
+          B: "Bacillus stearothermophilus",
+          C: "Clostridium tetani",
+          D: "Escherichia coli"
+        },
+        answer: "B",
+        explanation: "Bacillus stearothermophilus produces highly heat-resistant endospores and is used as a biological indicator for quality control of heat sterilization equipment.",
+        wrong: {
+          A: "B. anthracis causes anthrax and is noted for biological warfare potential.",
+          C: "C. tetani causes tetanus.",
+          D: "E. coli is a non-spore-forming Gram-negative rod."
+        }
+      },
+      {
+        id: 35,
+        topic: topics[1],
+        q: "A bacterial culture starts with 1,000 cells and has a generation (doubling) time of 30 minutes via binary fission. How many bacteria will be present after 2 hours of exponential growth?",
+        options: {
+          A: "4,000",
+          B: "8,000",
+          C: "16,000",
+          D: "32,000"
+        },
+        answer: "C",
+        explanation: "In 2 hours (120 minutes) at 30 minutes per doubling, there are n = 4 generations. Final count = N₀ × 2ⁿ = 1,000 × 2⁴ = 1,000 × 16 = 16,000 cells.",
+        wrong: {
+          A: "4,000 represents only 2 generations (1 hour).",
+          B: "8,000 represents 3 generations (90 minutes).",
+          D: "32,000 represents 5 generations (2.5 hours)."
+        }
+      },
+      {
+        id: 36,
+        topic: topics[1],
+        q: "Which of the following are functions of the bacterial plasma membrane?\n\nI. Active transport and osmotic barrier\nII. Site of electron transport chain for energy generation\nIII. Site of H⁺-ATPase proton pump\nIV. Biosynthesis of phospholipids, peptidoglycan, and LPS",
+        options: {
+          A: "I and II only",
+          B: "I, II, and III only",
+          C: "II, III, and IV only",
+          D: "I, II, III, and IV"
+        },
+        answer: "D",
+        explanation: "Because bacteria lack mitochondria and ER, the plasma membrane performs all four listed roles: active transport/osmotic barrier, respiration/ETC, H⁺-ATPase, and envelope biosynthesis.",
+        wrong: {
+          A: "Misses H⁺-ATPase and envelope biosynthesis.",
+          B: "Misses membrane stages of phospholipid, peptidoglycan, and LPS synthesis.",
+          C: "Misses active transport and osmotic barrier."
+        }
+      },
+      {
+        id: 37,
+        topic: topics[1],
+        q: "Why do Gram-negative bacteria appear pink/red after the Gram stain procedure?",
+        options: {
+          A: "They retain crystal violet-iodine complexes in a thick peptidoglycan layer.",
+          B: "Their thin peptidoglycan and outer membrane allow decolorization, so they take up the safranin counterstain.",
+          C: "Their lipoteichoic acid binds safranin selectively.",
+          D: "They lack any peptidoglycan in their cell wall."
+        },
+        answer: "B",
+        explanation: "Gram-negative bacteria have a thin peptidoglycan layer and lipid outer membrane that is disrupted by alcohol/acetone decolorization, washing out crystal violet so the cells absorb pink safranin.",
+        wrong: {
+          A: "That describes Gram-positive bacteria, which remain purple.",
+          C: "Gram-negative bacteria do not have lipoteichoic acid.",
+          D: "Gram-negative bacteria possess a thin layer of peptidoglycan."
+        }
+      },
+      {
+        id: 38,
+        topic: topics[1],
+        q: "Which cytoplasmic reserve particles are commonly found as inclusions inside bacterial cells?",
+        options: {
+          A: "Poly-β-hydroxybutyrate (PHB), glycogen granules, and metachromatic granules",
+          B: "Centrioles and microtubules",
+          C: "Lysosomes and peroxisomes",
+          D: "Nuclear chromatin with basic histone proteins"
+        },
+        answer: "A",
+        explanation: "Bacteria store metabolic reserves as PHB, polysaccharide/glycogen granules, and polymetaphosphate (metachromatic) granules.",
+        wrong: {
+          B: "Centrioles and microtubules are eukaryotic cytoskeletal structures.",
+          C: "Lysosomes and peroxisomes are eukaryotic membrane-bound organelles.",
+          D: "Bacterial nucleoids lack histone proteins."
+        }
+      },
+
+      // ==================== TOPIC 3: PATHOGENESIS, TOXINS & HOST DEFENSE (15 Qs) ====================
+      {
+        id: 39,
+        topic: topics[2],
+        q: "Which of the following is the CORRECT sequence of the early stages of bacterial pathogenesis?",
+        options: {
+          A: "Adherence → Transmission → Colonization → Evasion of host defenses",
+          B: "Transmission → Evasion of primary host defenses → Adherence to cell surfaces → Colonization",
+          C: "Toxin production → Transmission → Adherence → Host death",
+          D: "Colonization → Evasion → Transmission → Adherence"
+        },
+        answer: "B",
+        explanation: "The 7 stages of bacterial pathogenesis begin with: (1) Transmission, (2) Evasion of primary host defenses, (3) Adherence to cell surfaces, (4) Colonization by growth at the site, followed by (5) Disease symptoms (invasion/toxin), (6) Host response, and (7) Progression or resolution.",
+        wrong: {
+          A: "Transmission must precede adherence.",
+          C: "Toxin production occurs after adherence and colonization.",
+          D: "Colonization cannot happen before transmission and adherence."
+        }
+      },
+      {
+        id: 40,
+        topic: topics[2],
+        q: "Which bacterial invasiveness factor hydrolyzes secretory immunoglobulin A on mucosal surfaces to help the pathogen evade primary host defenses?",
+        options: {
+          A: "Collagenase",
+          B: "Hyaluronidase",
+          C: "IgA protease",
+          D: "Coagulase"
+        },
+        answer: "C",
+        explanation: "IgA protease specifically cleaves IgA antibodies lining mucous membranes, weakening mucosal immunity.",
+        wrong: {
+          A: "Collagenase breaks down collagen in connective tissue.",
+          B: "Hyaluronidase degrades hyaluronic acid ground substance.",
+          D: "Coagulase converts fibrinogen to fibrin clots."
+        }
+      },
+      {
+        id: 41,
+        topic: topics[2],
+        q: "Which of the following correctly compares EXOTOXINS with ENDOTOXINS?\n\nI. Exotoxins are polypeptides; endotoxins are lipopolysaccharides\nII. Exotoxins are heat-labile (60°C); endotoxins are heat-stable (100°C)\nIII. Exotoxins are highly antigenic and yield toxoid vaccines; endotoxins are poorly antigenic with no vaccines\nIV. Exotoxin genes are usually on plasmids/bacteriophages; endotoxin genes are on the bacterial chromosome",
+        options: {
+          A: "I and II only",
+          B: "I, II, and III only",
+          C: "II, III, and IV only",
+          D: "I, II, III, and IV"
+        },
+        answer: "D",
+        explanation: "Every single statement (I, II, III, and IV) is an exact textbook distinction between exotoxins and endotoxins from the NUR 237 pathogenesis slides.",
+        wrong: {
+          A: "Statements III and IV are also true.",
+          B: "Statement IV is also true.",
+          C: "Statement I is also true."
+        }
+      },
+      {
+        id: 42,
+        topic: topics[2],
+        q: "A 6-year-old unvaccinated child presents with a gray pharyngeal pseudomembrane caused by Corynebacterium diphtheriae. Its exotoxin causes cell death primarily by:",
+        options: {
+          A: "Blocking release of the inhibitory neurotransmitter glycine",
+          B: "Inactivating Elongation Factor-2 (EF-2) via ADP-ribosylation",
+          C: "Blocking release of acetylcholine at the neuromuscular junction",
+          D: "Binding MHC-II to induce IL-1 and IL-2"
+        },
+        answer: "B",
+        explanation: "Diphtheria toxin inhibits protein synthesis by ADP-ribosylation of EF-2.",
+        wrong: {
+          A: "That is the mode of action of Clostridium tetani (tetanus) toxin.",
+          C: "That is the mode of action of Clostridium botulinum toxin.",
+          D: "That describes Staphylococcus aureus superantigen toxin."
+        }
+      },
+      {
+        id: 43,
+        topic: topics[2],
+        q: "A patient with spastic paralysis (lockjaw and opisthotonos) following a rusty nail injury is infected by Clostridium tetani. Its neurotoxin acts by:",
+        options: {
+          A: "Activating adenylate cyclase",
+          B: "Blocking the release of neurotransmitter glycine",
+          C: "Blocking the release of acetylcholine",
+          D: "Acting as a lecithinase on cell membranes"
+        },
+        answer: "B",
+        explanation: "Tetanus toxin (tetanospasmin) blocks the release of inhibitory neurotransmitter glycine, leading to uncontrolled muscle contraction (spastic paralysis).",
+        wrong: {
+          A: "Adenylate cyclase activation is characteristic of Vibrio, Bordetella, E. coli, and Bacillus anthracis toxins.",
+          C: "Blocking acetylcholine causes flaccid paralysis (Clostridium botulinum).",
+          D: "Alpha toxin (lecithinase) is produced by Clostridium perfringens."
+        }
+      },
+      {
+        id: 44,
+        topic: topics[2],
+        q: "Which bacterium produces a toxin that blocks the release of acetylcholine, resulting in flaccid paralysis?",
+        options: {
+          A: "Clostridium tetani",
+          B: "Clostridium botulinum",
+          C: "Clostridium difficile",
+          D: "Corynebacterium diphtheriae"
+        },
+        answer: "B",
+        explanation: "Clostridium botulinum produces botulinum neurotoxin, which blocks acetylcholine release at the neuromuscular junction, causing flaccid paralysis.",
+        wrong: {
+          A: "C. tetani blocks glycine, causing spastic paralysis.",
+          C: "C. difficile toxin is cytotoxic to enterocytes.",
+          D: "C. diphtheriae toxin inactivates EF-2."
+        }
+      },
+      {
+        id: 45,
+        topic: topics[2],
+        q: "In gas gangrene, the alpha toxin produced by Clostridium perfringens damages host cell membranes because it functions as a:",
+        options: {
+          A: "Protein synthesis inhibitor",
+          B: "Lecithinase (phospholipase)",
+          C: "IgA protease",
+          D: "Superantigen"
+        },
+        answer: "B",
+        explanation: "C. perfringens alpha toxin is a lecithinase that disrupts host cell membrane phospholipids, leading to hemolysis and tissue necrosis.",
+        wrong: {
+          A: "Protein synthesis inhibition is the mechanism of Shiga and diphtheria toxins.",
+          C: "IgA protease degrades mucosal antibodies.",
+          D: "Superantigens bind MHC-II and T-cell receptors."
+        }
+      },
+      {
+        id: 46,
+        topic: topics[2],
+        q: "Staphylococcus aureus toxic shock toxin causes massive cytokine release and shock primarily because it:",
+        options: {
+          A: "Binds to MHC-II proteins and induces IL-1 and IL-2",
+          B: "Is cytotoxic exclusively to intestinal enterocytes",
+          C: "Inactivates host DNA polymerase",
+          D: "Degrades collagen in the dermis"
+        },
+        answer: "A",
+        explanation: "Staph aureus acts as a superantigen by binding MHC-II proteins and triggering excessive release of IL-1 and IL-2.",
+        wrong: {
+          B: "Cytotoxicity to enterocytes describes Clostridium difficile toxin.",
+          C: "Staph aureus toxin does not target DNA polymerase.",
+          D: "Collagenase degrades collagen, not toxic shock superantigen."
+        }
+      },
+      {
+        id: 47,
+        topic: topics[2],
+        q: "A hospitalized patient on prolonged broad-spectrum antibiotics develops severe diarrhea due to Clostridium difficile. What is the mode of action of its toxin?",
+        options: {
+          A: "Cytotoxic to enterocytes",
+          B: "Inhibits EF-2 by ADP ribosylation",
+          C: "Blocks glycine release",
+          D: "Cleaves IgA in the gut"
+        },
+        answer: "A",
+        explanation: "Clostridium difficile produces toxins that are cytotoxic to intestinal enterocytes, damaging the colonic mucosa.",
+        wrong: {
+          B: "That is diphtheria toxin.",
+          C: "That is tetanus toxin.",
+          D: "IgA protease is an invasiveness enzyme, not the primary C. difficile toxin mechanism."
+        }
+      },
+      {
+        id: 48,
+        topic: topics[2],
+        q: "Which of the following bacteria produce toxins associated with adenylate cyclase activity?\n\nI. Bacillus anthracis\nII. Vibrio cholerae\nIII. Bordetella pertussis\nIV. Escherichia coli",
+        options: {
+          A: "I and II only",
+          B: "II and IV only",
+          C: "I, II, and III only",
+          D: "I, II, III, and IV"
+        },
+        answer: "D",
+        explanation: "The lecture table explicitly groups Bacillus anthracis, Vibrio, Bordetella, and E. coli under adenylate cyclase-associated toxin action.",
+        wrong: {
+          A: "Omits Bordetella and E. coli.",
+          B: "Omits Bacillus anthracis and Bordetella.",
+          C: "Omits E. coli."
+        }
+      },
+      {
+        id: 49,
+        topic: topics[2],
+        q: "Which of the following are classified as NON-SPECIFIC (innate) host defenses against infection?",
+        options: {
+          A: "Skin, mucous membranes, fever, and phagocytosis",
+          B: "Humoral IgG antibodies only",
+          C: "Cytotoxic T-lymphocytes only",
+          D: "Vaccine-induced memory B cells"
+        },
+        answer: "A",
+        explanation: "Non-specific host defenses include physical barriers (skin, mucous membranes), physiological responses (fever), and cellular phagocytosis.",
+        wrong: {
+          B: "Antibodies represent specific humoral immunity.",
+          C: "Cytotoxic T cells represent specific cell-mediated immunity.",
+          D: "Memory B cells represent specific acquired immunity."
+        }
+      },
+      {
+        id: 50,
+        topic: topics[2],
+        q: "Compared to endotoxins, exotoxins typically display:",
+        options: {
+          A: "Lower toxicity and higher heat stability",
+          B: "Higher toxicity and lower heat stability (inactivated at 60°C)",
+          C: "No ability to form toxoid vaccines",
+          D: "A lipopolysaccharide chemical structure"
+        },
+        answer: "B",
+        explanation: "Exotoxins are polypeptides with very high toxicity that are heat-labile (60°C) and highly antigenic, making them suitable for toxoid vaccines.",
+        wrong: {
+          A: "Endotoxins have low toxicity and high heat stability (100°C).",
+          C: "Exotoxins are readily converted into toxoids for vaccines.",
+          D: "Endotoxins, not exotoxins, are lipopolysaccharides."
+        }
+      },
+      {
+        id: 51,
+        topic: topics[2],
+        q: "Which two arms make up SPECIFIC (acquired) host immune defense?",
+        options: {
+          A: "Skin and mucous membranes",
+          B: "Humoral and cell-mediated immunity",
+          C: "Fever and inflammation",
+          D: "Coagulase and hyaluronidase"
+        },
+        answer: "B",
+        explanation: "Specific (adaptive) immunity comprises humoral immunity (antibodies/B cells) and cell-mediated immunity (T cells).",
+        wrong: {
+          A: "Skin and mucous membranes are non-specific barriers.",
+          C: "Fever and inflammation are non-specific responses.",
+          D: "Coagulase and hyaluronidase are bacterial virulence enzymes."
+        }
+      },
+      {
+        id: 52,
+        topic: topics[2],
+        q: "Which invasiveness enzyme converts fibrinogen to fibrin, potentially walling off bacteria such as Staphylococcus aureus from phagocytes?",
+        options: {
+          A: "Coagulase",
+          B: "Collagenase",
+          C: "Lecithinase",
+          D: "IgA protease"
+        },
+        answer: "A",
+        explanation: "Coagulase promotes fibrin clot formation around the organism, helping protect it from phagocytosis.",
+        wrong: {
+          B: "Collagenase breaks down connective tissue collagen.",
+          C: "Lecithinase disrupts cell membrane lipids.",
+          D: "IgA protease cleaves secretory IgA."
+        }
+      },
+      {
+        id: 53,
+        topic: topics[2],
+        q: "In Figure 11-8 of the pathogenesis slides, pore-forming alpha toxins disrupt target cells primarily by:",
+        options: {
+          A: "Assembling a heptameric prepore complex that disrupts membrane permeability and ion influx/efflux",
+          B: "Binding directly to mRNA codons to stop translation",
+          C: "Degrading the bacterial peptidoglycan layer",
+          D: "Stabilizing the host phospholipid bilayer"
+        },
+        answer: "A",
+        explanation: "Membrane-damaging alpha toxins (e.g., S. aureus, C. perfringens) assemble a heptameric prepore complex that inserts into target membranes, disrupting ion gradients and permeability.",
+        wrong: {
+          B: "That describes protein synthesis-inhibiting toxins.",
+          C: "Toxins act on host cells, not the bacterium's own peptidoglycan.",
+          D: "They lyse and destabilize membranes rather than stabilizing them."
+        }
+      },
+
+      // ==================== TOPIC 4: ANTIMICROBIAL AGENTS & RESISTANCE (15 Qs) ====================
+      {
+        id: 54,
+        topic: topics[3],
+        q: "The foundational principle allowing antimicrobial agents to kill or inhibit pathogens without severely harming the human host is called:",
+        options: {
+          A: "Broad-spectrum toxicity",
+          B: "Selective toxicity",
+          C: "Pseudo-resistance",
+          D: "Bacteriostasis"
+        },
+        answer: "B",
+        explanation: "Selective toxicity exploits structural or metabolic differences between bacterial (prokaryotic) and human (eukaryotic) cells.",
+        wrong: {
+          A: "Broad-spectrum refers to the range of microbes targeted.",
+          C: "Pseudo-resistance refers to treatment failure that mimics true resistance.",
+          D: "Bacteriostasis means inhibiting bacterial growth rather than killing."
+        }
+      },
+      {
+        id: 55,
+        topic: topics[3],
+        q: "Which class of antimicrobials inhibits bacterial cell wall synthesis by inhibiting transpeptidases?",
+        options: {
+          A: "Aminoglycosides",
+          B: "Penicillins",
+          C: "Quinolones",
+          D: "Tetracyclines"
+        },
+        answer: "B",
+        explanation: "Penicillins (along with cephalosporins and carbapenems) are beta-lactams that inhibit transpeptidases involved in peptidoglycan cross-linking.",
+        wrong: {
+          A: "Aminoglycosides inhibit protein synthesis at the 30S ribosomal subunit.",
+          C: "Quinolones inhibit bacterial DNA synthesis.",
+          D: "Tetracyclines inhibit protein synthesis at the 30S ribosomal subunit."
+        }
+      },
+      {
+        id: 56,
+        topic: topics[3],
+        q: "Which antimicrobial agents inhibit bacterial protein synthesis by binding to the 30S ribosomal subunit?\n\nI. Aminoglycosides\nII. Tetracyclines\nIII. Chloramphenicol\nIV. Erythromycin",
+        options: {
+          A: "I and II only",
+          B: "III and IV only",
+          C: "I, II, and III only",
+          D: "I, II, III, and IV"
+        },
+        answer: "A",
+        explanation: "Aminoglycosides and tetracyclines target the 30S subunit. Chloramphenicol, erythromycin (macrolides), and clindamycin target the 50S subunit.",
+        wrong: {
+          B: "Chloramphenicol and erythromycin bind the 50S subunit.",
+          C: "Chloramphenicol targets 50S, not 30S.",
+          D: "Includes 50S inhibitors."
+        }
+      },
+      {
+        id: 57,
+        topic: topics[3],
+        q: "Which antibiotic acts on the 50S bacterial ribosomal subunit?",
+        options: {
+          A: "Gentamicin (aminoglycoside)",
+          B: "Tetracycline",
+          C: "Clindamycin",
+          D: "Ciprofloxacin"
+        },
+        answer: "C",
+        explanation: "Chloramphenicol, erythromycin, and clindamycin inhibit protein synthesis by targeting the 50S subunit.",
+        wrong: {
+          A: "Aminoglycosides bind the 30S subunit.",
+          B: "Tetracyclines bind the 30S subunit.",
+          D: "Ciprofloxacin inhibits DNA synthesis."
+        }
+      },
+      {
+        id: 58,
+        topic: topics[3],
+        q: "Polymyxin is used with caution clinically because its mechanism of action is:",
+        options: {
+          A: "Inhibition of cytoplasmic membrane function",
+          B: "Inhibition of folic acid synthesis",
+          C: "Cleavage of beta-lactam rings",
+          D: "Inhibition of 30S ribosomal subunits"
+        },
+        answer: "A",
+        explanation: "Polymyxin disrupts the cytoplasmic membrane; because membranes are also present in human cells, it must be used with caution.",
+        wrong: {
+          B: "Folic acid synthesis is inhibited by sulphonamides and trimethoprim.",
+          C: "Beta-lactamase is a bacterial resistance enzyme, not an antibiotic.",
+          D: "30S inhibitors include aminoglycosides and tetracyclines."
+        }
+      },
+      {
+        id: 59,
+        topic: topics[3],
+        q: "How does rifampin (a rifamycin) selectively inhibit bacteria without blocking human cells?",
+        options: {
+          A: "It blocks bacterial mRNA polymerase without blocking human RNA polymerase",
+          B: "It inhibits peptidoglycan cross-linking",
+          C: "It dissolves Gram-negative Lipid A",
+          D: "It destroys bacterial endospores"
+        },
+        answer: "A",
+        explanation: "Rifampin selectively blocks bacterial mRNA polymerase without affecting human host RNA polymerase.",
+        wrong: {
+          B: "That is the action of beta-lactams.",
+          C: "Rifampin does not act on Lipid A.",
+          D: "Rifampin cannot sterilize endospores."
+        }
+      },
+      {
+        id: 60,
+        topic: topics[3],
+        q: "A patient treated for typhoid fails to improve because the oral drug was expired and the patient had chronic diarrhea reducing absorption. In microbiology, this situation is BEST described as:",
+        options: {
+          A: "Plasmid-mediated R-factor resistance",
+          B: "Pseudo-resistance",
+          C: "Transposon-mediated resistance",
+          D: "Beta-lactamase production"
+        },
+        answer: "B",
+        explanation: "Pseudo-resistance mimics true antibiotic resistance and is caused by expired/poor-quality drugs, poor dosage, poor administration/timing, non-completion of regimen, or disease conditions such as chronic diarrhea.",
+        wrong: {
+          A: "R-factor resistance is true genetic resistance carried on plasmids.",
+          C: "Transposons are mobile genetic resistance elements.",
+          D: "Beta-lactamase is an enzymatic resistance mechanism."
+        }
+      },
+      {
+        id: 61,
+        topic: topics[3],
+        q: "Which of the following is the primary enzymatic mechanism by which bacteria resist penicillins and cephalosporins?",
+        options: {
+          A: "Changing D-alanine-D-alanine to D-alanine-D-lactate",
+          B: "Synthesis of beta-lactamase that cleaves the beta-lactam ring",
+          C: "Mutating the 30S ribosomal subunit",
+          D: "Producing IgA protease"
+        },
+        answer: "B",
+        explanation: "Beta-lactamase enzymes hydrolyze (cleave) the beta-lactam ring of penicillins and cephalosporins, rendering them inactive.",
+        wrong: {
+          A: "Changing D-ala-D-ala to D-ala-D-lactate causes vancomycin resistance.",
+          C: "Mutating 30S causes resistance to aminoglycosides/streptomycin.",
+          D: "IgA protease is a virulence factor for immune evasion."
+        }
+      },
+      {
+        id: 62,
+        topic: topics[3],
+        q: "Vancomycin resistance in bacteria typically develops through which target modification?",
+        options: {
+          A: "Altering the peptidoglycan peptide from D-alanine-D-alanine to D-alanine-D-lactate",
+          B: "Cleaving the beta-lactam ring",
+          C: "Inhibiting bacterial mRNA polymerase",
+          D: "Blocking chloramphenicol entry into the nucleus"
+        },
+        answer: "A",
+        explanation: "Substituting D-alanine-D-alanine with D-alanine-D-lactate prevents vancomycin from binding its target in peptidoglycan.",
+        wrong: {
+          B: "Vancomycin does not contain a beta-lactam ring.",
+          C: "That describes rifampin action.",
+          D: "Bacteria do not have a nucleus."
+        }
+      },
+      {
+        id: 63,
+        topic: topics[3],
+        q: "Which statement BEST describes Plasmid (R-factor) mediated antimicrobial resistance?",
+        options: {
+          A: "It only occurs in Gram-positive cocci and cannot be transferred.",
+          B: "R-factors are extrachromosomal circular DNA molecules that mediate multi-drug resistance and have a high rate of transfer, especially in Gram-negative rods.",
+          C: "It is caused by taking expired medications.",
+          D: "It is identical to chromosomal target mutation."
+        },
+        answer: "B",
+        explanation: "R-factors are extrachromosomal dsDNA plasmids that replicate independently, mediate multi-drug resistance, and transfer rapidly between bacteria (especially Gram-negative rods).",
+        wrong: {
+          A: "They are notably common in Gram-negative rods and transfer rapidly.",
+          C: "Expired medications cause pseudo-resistance.",
+          D: "Plasmids are extrachromosomal, distinct from chromosomal mutations."
+        }
+      },
+      {
+        id: 64,
+        topic: topics[3],
+        q: "Which of the following antimicrobial agents inhibit nucleic acid synthesis?\n\nI. Quinolones (ciprofloxacin, norfloxacin)\nII. Sulphonamides & trimethoprim\nIII. Rifamycins\nIV. Nitroimidazoles",
+        options: {
+          A: "I and II only",
+          B: "I, II, and III only",
+          C: "II, III, and IV only",
+          D: "I, II, III, and IV"
+        },
+        answer: "D",
+        explanation: "All four classes are listed under inhibition of nucleic acid synthesis in the NUR 237 antimicrobial slides.",
+        wrong: {
+          A: "Omits rifamycins and nitroimidazoles.",
+          B: "Omits nitroimidazoles.",
+          C: "Omits quinolones."
+        }
+      },
+      {
+        id: 65,
+        topic: topics[3],
+        q: "In a microbiology ward audit of 200 prescriptions, 40 patients failed to complete their antibiotic regimen and 10 received sub-therapeutic doses. What percentage of total prescriptions had pseudo-resistance risk factors from these two issues combined?",
+        options: {
+          A: "15%",
+          B: "20%",
+          C: "25%",
+          D: "30%"
+        },
+        answer: "C",
+        explanation: "Total affected = 40 + 10 = 50. Proportion = (50 ÷ 200) × 100 = 25%.",
+        wrong: {
+          A: "15% would be 30 prescriptions.",
+          B: "20% accounts only for non-completion (40/200).",
+          D: "30% would be 60 prescriptions."
+        }
+      },
+      {
+        id: 66,
+        topic: topics[3],
+        q: "Failure of tetracycline to reach its minimum inhibitory concentration (MIC) inside the bacterial cell is typically due to:",
+        options: {
+          A: "Altered permeability / efflux preventing adequate intracellular concentration",
+          B: "Beta-lactamase cleavage",
+          C: "D-alanine-D-lactate mutation",
+          D: "Excessive peptidoglycan thickness"
+        },
+        answer: "A",
+        explanation: "Tetracycline resistance often occurs due to altered permeability/decreased intracellular drug concentration failing to reach the MIC.",
+        wrong: {
+          B: "Beta-lactamase acts on beta-lactam antibiotics, not tetracyclines.",
+          C: "D-ala-D-lactate is specific to vancomycin resistance.",
+          D: "Peptidoglycan thickness does not explain failure of tetracycline accumulation."
+        }
+      },
+      {
+        id: 67,
+        topic: topics[3],
+        q: "What is the key difference between bactericidal and bacteriostatic antimicrobials?",
+        options: {
+          A: "Bactericidal drugs kill bacteria; bacteriostatic drugs inhibit their growth and multiplication.",
+          B: "Bactericidal drugs only work on viruses.",
+          C: "Bacteriostatic drugs destroy human cells.",
+          D: "Bactericidal drugs are always narrow-spectrum."
+        },
+        answer: "A",
+        explanation: "Bactericidal agents actively kill bacteria, whereas bacteriostatic agents arrest growth so host defenses can clear the organism.",
+        wrong: {
+          B: "Neither acts on viruses.",
+          C: "Both rely on selective toxicity.",
+          D: "Spectrum of activity is independent of bactericidal vs bacteriostatic status."
+        }
+      },
+      {
+        id: 68,
+        topic: topics[3],
+        q: "Which mobile genetic elements can transfer resistance genes both intra-chromosomally and extra-chromosomally between DNA molecules?",
+        options: {
+          A: "Transposons",
+          B: "Mesosomes",
+          C: "Ribosomes",
+          D: "Flagella"
+        },
+        answer: "A",
+        explanation: "Transposons ('jumping genes') transfer resistance genes within or between DNA molecules (chromosomes and plasmids).",
+        wrong: {
+          B: "Mesosomes are membrane invaginations.",
+          C: "Ribosomes synthesize proteins.",
+          D: "Flagella provide motility."
+        }
+      },
+
+      // ==================== TOPIC 5: VACCINES, IMMUNIZATION & GHANA EPI (10 Qs) ====================
+      {
+        id: 69,
+        topic: topics[4],
+        q: "According to the bacterial vaccines table in NUR 237, which antigen type is used for Corynebacterium diphtheriae and Clostridium tetani vaccines?",
+        options: {
+          A: "Live attenuated organism",
+          B: "Killed whole organism",
+          C: "Toxoid",
+          D: "Capsular polysaccharide"
+        },
+        answer: "C",
+        explanation: "Both diphtheria and tetanus vaccines use inactivated exotoxins known as toxoids.",
+        wrong: {
+          A: "Live attenuated is used for Mycobacterium (BCG).",
+          B: "Killed organism is used for Bordetella, Vibrio, and Yersinia.",
+          D: "Capsular polysaccharide is used for S. pneumoniae, H. influenzae, and N. meningitidis."
+        }
+      },
+      {
+        id: 70,
+        topic: topics[4],
+        q: "Which three bacteria share CAPSULAR POLYSACCHARIDE vaccines according to the lecture notes?",
+        options: {
+          A: "Streptococcus pneumoniae, Haemophilus influenzae, and Neisseria meningitidis",
+          B: "Corynebacterium, C. tetani, and Bordetella",
+          C: "Vibrio, Yersinia, and Mycobacterium",
+          D: "E. coli, Staphylococcus, and Clostridium"
+        },
+        answer: "A",
+        explanation: "The slide explicitly lists S. pneumo, H. influenzae, and N. meningitidis as using capsular polysaccharide antigens.",
+        wrong: {
+          B: "Corynebacterium/C. tetani use toxoids; Bordetella uses killed organism.",
+          C: "Vibrio/Yersinia use killed; Mycobacterium uses live attenuated.",
+          D: "These are not the capsular polysaccharide group listed."
+        }
+      },
+      {
+        id: 71,
+        topic: topics[4],
+        q: "What type of vaccine is the BCG vaccine against Mycobacterium tuberculosis in the Ghana EPI schedule?",
+        options: {
+          A: "Toxoid",
+          B: "Live attenuated organism",
+          C: "Killed whole organism",
+          D: "Recombinant subunit"
+        },
+        answer: "B",
+        explanation: "BCG (Mycobacterium bovis) is a live attenuated bacterial vaccine given at birth in the Ghana EPI schedule.",
+        wrong: {
+          A: "Toxoids are used for diphtheria and tetanus.",
+          C: "Killed vaccines are used for pertussis (Bordetella), cholera, and plague.",
+          D: "Subunit vaccines use purified antigens rather than live attenuated organisms."
+        }
+      },
+      {
+        id: 72,
+        topic: topics[4],
+        q: "In a district clinic under Ghana EPI, a vaccine fridge temperature monitor must be maintained strictly within which standard cold chain range for most routine vaccines?",
+        options: {
+          A: "-20°C to -10°C",
+          B: "+2°C to +8°C",
+          C: "+10°C to +15°C",
+          D: "+18°C to +25°C"
+        },
+        answer: "B",
+        explanation: "Standard vaccine cold chain storage at the service delivery (clinic) level is +2°C to +8°C to preserve potency without freezing freeze-sensitive vaccines.",
+        wrong: {
+          A: "Too cold for routine clinic storage of freeze-sensitive vaccines.",
+          C: "Too warm; risks rapid loss of vaccine potency.",
+          D: "Room temperature destroys vaccine potency."
+        }
+      },
+      {
+        id: 73,
+        topic: topics[4],
+        q: "A CHPS compound in the Central Region has a target cohort of 200 infants for Pentavalent-3 vaccine. If 170 infants receive the dose, what is the immunization coverage rate?",
+        options: {
+          A: "75%",
+          B: "80%",
+          C: "85%",
+          D: "90%"
+        },
+        answer: "C",
+        explanation: "Immunization coverage = (Number vaccinated ÷ Target population) × 100 = (170 ÷ 200) × 100 = 85%.",
+        wrong: {
+          A: "75% would be 150 infants.",
+          B: "80% would be 160 infants.",
+          D: "90% would be 180 infants."
+        }
+      },
+      {
+        id: 74,
+        topic: topics[4],
+        q: "A clinic opened 100 doses of measles vaccine and successfully administered 80 doses before discarding the remaining 20 doses per policy. What is the vaccine wastage rate?",
+        options: {
+          A: "10%",
+          B: "20%",
+          C: "25%",
+          D: "80%"
+        },
+        answer: "B",
+        explanation: "Wastage rate = [(Doses opened − Doses administered) ÷ Doses opened] × 100 = [(100 − 80) ÷ 100] × 100 = 20%.",
+        wrong: {
+          A: "10% would be 10 wasted doses.",
+          C: "25% erroneously divides 20 by 80 instead of 100.",
+          D: "80% is the utilization rate, not the wastage rate."
+        }
+      },
+      {
+        id: 75,
+        topic: topics[4],
+        q: "Which of the following bacteria uses a KILLED whole-organism vaccine according to the lecture slides?\n\nI. Bordetella pertussis\nII. Vibrio cholerae\nIII. Yersinia pestis\nIV. Corynebacterium diphtheriae",
+        options: {
+          A: "I and II only",
+          B: "I, II, and III only",
+          C: "II and IV only",
+          D: "I, II, III, and IV"
+        },
+        answer: "B",
+        explanation: "Bordetella, Vibrio, and Yersinia use killed whole organisms. Corynebacterium uses a toxoid.",
+        wrong: {
+          A: "Omits Yersinia.",
+          C: "Corynebacterium is a toxoid vaccine, not killed.",
+          D: "Includes Corynebacterium erroneously."
+        }
+      },
+      {
+        id: 76,
+        topic: topics[4],
+        q: "At which age are BCG and OPV-0 routinely given under the Ghana Expanded Programme on Immunization (EPI) schedule?",
+        options: {
+          A: "At birth",
+          B: "6 weeks",
+          C: "10 weeks",
+          D: "9 months"
+        },
+        answer: "A",
+        explanation: "In Ghana's EPI schedule, BCG and OPV-0 are administered at birth.",
+        wrong: {
+          B: "6 weeks is for Pentavalent-1, OPV-1, PCV-1, and Rotavirus-1.",
+          C: "10 weeks is for second doses.",
+          D: "9 months is for Measles-Rubella 1 and Yellow Fever."
+        }
+      },
+      {
+        id: 77,
+        topic: topics[4],
+        q: "Which vaccine type is contraindicated in severely immunocompromised patients due to the risk of vaccine-associated disease?",
+        options: {
+          A: "Toxoid vaccine",
+          B: "Live attenuated vaccine",
+          C: "Killed/inactivated vaccine",
+          D: "Capsular polysaccharide vaccine"
+        },
+        answer: "B",
+        explanation: "Live attenuated vaccines contain weakened, replicating pathogens and can cause disease in severely immunocompromised hosts.",
+        wrong: {
+          A: "Toxoids cannot replicate.",
+          C: "Killed vaccines cannot replicate.",
+          D: "Subunit/polysaccharide vaccines cannot replicate."
+        }
+      },
+      {
+        id: 78,
+        topic: topics[4],
+        q: "Why does maintaining an unbroken cold chain matter most directly for vaccines?",
+        options: {
+          A: "To prevent bacterial spores from entering the syringe",
+          B: "To preserve vaccine antigen potency and immunogenicity from manufacture to administration",
+          C: "To sterilize the vaccine vial before injection",
+          D: "To convert killed vaccines into live vaccines"
+        },
+        answer: "B",
+        explanation: "The cold chain maintains recommended temperatures to prevent heat or freeze degradation, preserving potency so the vaccine induces protective immunity.",
+        wrong: {
+          A: "Aseptic technique, not temperature, prevents contamination.",
+          C: "Vaccines are manufactured sterile.",
+          D: "Temperature cannot turn killed organisms into live ones."
+        }
+      },
+
+      // ==================== TOPIC 6: LAB DIAGNOSIS, SPECIMEN & MICROSCOPY (10 Qs) ====================
+      {
+        id: 79,
+        topic: topics[5],
+        q: "Which of the following factors directly influence the success of laboratory diagnosis of an infectious disease?\n\nI. Correct specimen selection\nII. Correct collection technique\nIII. Duration before transport to the lab\nIV. Quality of clinical information on the request form",
+        options: {
+          A: "I and II only",
+          B: "I, II, and III only",
+          C: "II, III, and IV only",
+          D: "I, II, III, and IV"
+        },
+        answer: "D",
+        explanation: "All four factors are explicitly listed on the Laboratory Diagnosis slide as essential for accurate microbiological results.",
+        wrong: {
+          A: "Omits transport time and form quality.",
+          B: "Omits quality of information on the request form.",
+          C: "Omits correct specimen selection."
+        }
+      },
+      {
+        id: 80,
+        topic: topics[5],
+        q: "Which scientist is famously credited with establishing the postulates linking a specific microorganism to a specific disease?",
+        options: {
+          A: "Robert Hooke",
+          B: "Antonie van Leeuwenhoek",
+          C: "Robert Koch",
+          D: "Hans Christian Gram"
+        },
+        answer: "C",
+        explanation: "Robert Koch formulated Koch's postulates demonstrating causal relationships between specific microbes and diseases.",
+        wrong: {
+          A: "Robert Hooke coined the term 'cell'.",
+          B: "Leeuwenhoek first observed 'animalcules' with simple microscopes.",
+          D: "Hans Christian Gram developed the Gram stain."
+        }
+      },
+      {
+        id: 81,
+        topic: topics[5],
+        q: "When using the oil immersion (100×) objective lens on a compound light microscope with a 10× eyepiece, what is the total magnification?",
+        options: {
+          A: "110×",
+          B: "400×",
+          C: "1,000×",
+          D: "10,000×"
+        },
+        answer: "C",
+        explanation: "Total magnification = Eyepiece magnification × Objective magnification = 10 × 100 = 1,000×.",
+        wrong: {
+          A: "110× incorrectly adds instead of multiplies.",
+          B: "400× is obtained with the 40× high-power objective.",
+          D: "10,000× overestimates by a factor of 10."
+        }
+      },
+      {
+        id: 82,
+        topic: topics[5],
+        q: "Which of the following is the MOST appropriate specimen to collect from a female patient presenting with vaginal discharge for suspected candidiasis or bacterial vaginosis?",
+        options: {
+          A: "Cerebrospinal fluid (CSF)",
+          B: "High vaginal swab (HVS)",
+          C: "Mid-stream sputum",
+          D: "Stool sample"
+        },
+        answer: "B",
+        explanation: "Genital specimens for females commonly include High Vaginal Swab (HVS) to identify vaginal pathogens.",
+        wrong: {
+          A: "CSF is collected for suspected meningitis.",
+          C: "Sputum is for lower respiratory tract infections.",
+          D: "Stool is for gastrointestinal infections."
+        }
+      },
+      {
+        id: 83,
+        topic: topics[5],
+        q: "Why should a clinical urine or sputum specimen be transported promptly to the microbiology laboratory?",
+        options: {
+          A: "To prevent overgrowth of contaminating normal flora and preserve fastidious pathogens",
+          B: "To allow bacteria to form endospores before staining",
+          C: "To sterilize the sample naturally",
+          D: "To convert Gram-positive organisms to Gram-negative"
+        },
+        answer: "A",
+        explanation: "Delays before transport allow commensal flora to multiply rapidly and fragile pathogens to die, yielding misleading culture results.",
+        wrong: {
+          B: "Diagnostic labs want vegetative pathogens, not spores.",
+          C: "Delay promotes bacterial growth, not sterilization.",
+          D: "Transport delay does not reliably alter cell wall architecture."
+        }
+      },
+      {
+        id: 84,
+        topic: topics[5],
+        q: "Which three broad categories of diagnostic methods are emphasized in the laboratory diagnosis slides?",
+        options: {
+          A: "Direct microscopy, immunologic methods, and culture",
+          B: "X-ray, CT scan, and MRI",
+          C: "Auscultation, percussion, and palpation",
+          D: "Phlebotomy, biopsy, and autopsy"
+        },
+        answer: "A",
+        explanation: "The slides highlight direct microscopy, immunologic tests, and culture (of blood, throat/sputum, CSF, stool, urine, genital, and wounds/abscess).",
+        wrong: {
+          B: "These are radiological imaging modalities.",
+          C: "These are physical examination techniques.",
+          D: "These are sample-harvesting procedures, not microbiological identification methods."
+        }
+      },
+      {
+        id: 85,
+        topic: topics[5],
+        q: "What is the primary difference between nutrient agar and nutrient broth in microbiological culture?",
+        options: {
+          A: "Nutrient agar is a solid medium (contains agar) used to isolate colonies; nutrient broth is a liquid medium.",
+          B: "Nutrient broth is used only for viruses.",
+          C: "Nutrient agar contains antibiotics to kill all bacteria.",
+          D: "Nutrient broth cannot support bacterial growth."
+        },
+        answer: "A",
+        explanation: "Solid media (nutrient agar) allow separation and observation of discrete colony morphology, whereas liquid media (nutrient broth) support bulk growth.",
+        wrong: {
+          B: "Viruses require living host cells, not simple broth.",
+          C: "Basic nutrient agar is non-selective.",
+          D: "Nutrient broth readily supports non-fastidious bacterial growth."
+        }
+      },
+      {
+        id: 86,
+        topic: topics[5],
+        q: "Which scientist disproved spontaneous generation and contributed to pasteurization and vaccine development?",
+        options: {
+          A: "Louis Pasteur",
+          B: "Robert Hooke",
+          C: "Antonie van Leeuwenhoek",
+          D: "Hans Christian Gram"
+        },
+        answer: "A",
+        explanation: "Louis Pasteur disproved spontaneous generation using swan-neck flasks and pioneered pasteurization and vaccines.",
+        wrong: {
+          B: "Robert Hooke described cork cells.",
+          C: "Leeuwenhoek was the pioneer of simple microscopy.",
+          D: "Gram invented the Gram stain."
+        }
+      },
+      {
+        id: 87,
+        topic: topics[5],
+        q: "When collecting a blood culture to maximize pathogen recovery and prevent contamination, the nurse should:",
+        options: {
+          A: "Use strict aseptic skin antisepsis before venipuncture",
+          B: "Collect the blood through an uncleaned existing IV hub",
+          C: "Refrigerate the blood culture bottle at 2°C for 48 hours first",
+          D: "Leave the request form blank"
+        },
+        answer: "A",
+        explanation: "Strict aseptic technique prevents skin flora (e.g., S. epidermidis) from contaminating the blood culture and causing false positives.",
+        wrong: {
+          B: "Uncleaned hubs carry high contamination risk.",
+          C: "Blood culture bottles are incubated promptly at body temperature, not refrigerated.",
+          D: "Complete clinical information is essential for proper lab processing."
+        }
+      },
+      {
+        id: 88,
+        topic: topics[5],
+        q: "Why is immersion oil used specifically with the 100× objective lens?",
+        options: {
+          A: "To reduce light refraction and increase numerical aperture/resolution",
+          B: "To stain unstained bacteria purple",
+          C: "To sterilize the glass slide",
+          D: "To dissolve bacterial capsules"
+        },
+        answer: "A",
+        explanation: "Immersion oil has a refractive index similar to glass, preventing light rays from bending away from the lens and maximizing resolution at 1,000×.",
+        wrong: {
+          B: "Oil is optically clear and does not stain cells.",
+          C: "It is not a disinfectant or sterilant.",
+          D: "It does not chemically dissolve capsules."
+        }
+      },
+
+      // ==================== TOPIC 7: INFECTION PREVENTION, HOSPITAL HYGIENE & GENERAL MICRO (12 Qs) ====================
+      {
+        id: 89,
+        topic: topics[6],
+        q: "Which of the following statements accurately distinguishes STERILIZATION from DISINFECTION?",
+        options: {
+          A: "Sterilization destroys all forms of microbial life including bacterial endospores; disinfection reduces/eliminates most vegetative pathogens but not necessarily spores.",
+          B: "Disinfection destroys all endospores; sterilization only reduces vegetative bacteria.",
+          C: "Antisepsis is used strictly on floors and surgical instruments.",
+          D: "Sterilization is only used on intact human skin."
+        },
+        answer: "A",
+        explanation: "Sterilization achieves complete elimination of all microbes including spores (e.g., autoclaving), whereas disinfection targets vegetative pathogens on inanimate surfaces.",
+        wrong: {
+          B: "This reverses the definitions.",
+          C: "Antisepsis is used on living tissue (skin/mucous membranes), not floors.",
+          D: "Sterilization cannot be performed on living human skin."
+        }
+      },
+      {
+        id: 90,
+        topic: topics[6],
+        q: "During a hand-hygiene audit in an ICU, nurses performed hand hygiene in 168 out of 240 observed opportunities. What is the hand-hygiene compliance rate?",
+        options: {
+          A: "60%",
+          B: "65%",
+          C: "70%",
+          D: "80%"
+        },
+        answer: "C",
+        explanation: "Compliance rate = (168 ÷ 240) × 100 = 70%.",
+        wrong: {
+          A: "60% would be 144 opportunities.",
+          B: "65% would be 156 opportunities.",
+          D: "80% would be 192 opportunities."
+        }
+      },
+      {
+        id: 91,
+        topic: topics[6],
+        q: "In a surgical ward with 500 admissions in a month, 15 patients develop a hospital-acquired (nosocomial) surgical site infection. What is the nosocomial infection rate per 100 admissions?",
+        options: {
+          A: "1.5%",
+          B: "3.0%",
+          C: "5.0%",
+          D: "7.5%"
+        },
+        answer: "B",
+        explanation: "Nosocomial infection rate = (15 ÷ 500) × 100 = 3.0% (or 3 per 100 admissions).",
+        wrong: {
+          A: "1.5% would be 7.5 cases.",
+          C: "5.0% would be 25 cases.",
+          D: "7.5% would be 37.5 cases."
+        }
+      },
+      {
+        id: 92,
+        topic: topics[6],
+        q: "Which of the following are core components of STANDARD PRECAUTIONS in nursing practice?\n\nI. Hand hygiene before and after patient contact\nII. Appropriate use of Personal Protective Equipment (PPE)\nIII. Safe handling and disposal of sharps\nIV. Proper handling of contaminated linens and equipment",
+        options: {
+          A: "I and II only",
+          B: "I, II, and III only",
+          C: "II, III, and IV only",
+          D: "I, II, III, and IV"
+        },
+        answer: "D",
+        explanation: "Standard precautions apply to all patients regardless of diagnosis and include hand hygiene, PPE, sharps safety, and safe equipment/linen handling.",
+        wrong: {
+          A: "Misses sharps safety and linen/equipment handling.",
+          B: "Misses linen/equipment handling.",
+          C: "Misses hand hygiene, the single most important measure."
+        }
+      },
+      {
+        id: 93,
+        topic: topics[6],
+        q: "How does MEDICAL ASEPSIS (clean technique) differ from SURGICAL ASEPSIS (sterile technique)?",
+        options: {
+          A: "Medical asepsis reduces and confines microorganisms; surgical asepsis eliminates all microorganisms including spores from an area or object.",
+          B: "Medical asepsis is used only in operating theatres.",
+          C: "Surgical asepsis allows non-sterile gloves to touch open wounds.",
+          D: "There is no practical difference between them."
+        },
+        answer: "A",
+        explanation: "Medical asepsis ('clean technique') lowers microbial burden and prevents spread, whereas surgical asepsis ('sterile technique') maintains a completely microbe-free sterile field.",
+        wrong: {
+          B: "Surgical asepsis is required in operating theatres and invasive sterile procedures.",
+          C: "Open surgical wounds require sterile gloves.",
+          D: "They represent distinct standards of infection control."
+        }
+      },
+      {
+        id: 94,
+        topic: topics[6],
+        q: "In hospital housekeeping procedures, why is DAMP dusting/mopping preferred over dry sweeping in patient wards?",
+        options: {
+          A: "Dry sweeping disperses dust and pathogen-laden droplets back into the air.",
+          B: "Damp mopping destroys all bacterial endospores instantly.",
+          C: "Dry sweeping increases the temperature of the floor above 100°C.",
+          D: "Damp mopping is purely for aesthetic shine."
+        },
+        answer: "A",
+        explanation: "Damp dusting and mopping trap dust and microorganisms rather than aerosolizing them into the patient breathing zone.",
+        wrong: {
+          B: "Routine damp mopping does not sterilize endospores.",
+          C: "Sweeping does not heat floors.",
+          D: "Its main goal is infection prevention, not appearance."
+        }
+      },
+      {
+        id: 95,
+        topic: topics[6],
+        q: "Which of the following is the MOST reliable method of sterilizing heat-stable surgical instruments?",
+        options: {
+          A: "Boiling in open water for 10 minutes",
+          B: "Steam under pressure (autoclaving)",
+          C: "Wiping with 70% alcohol",
+          D: "Washing with soap and cold water"
+        },
+        answer: "B",
+        explanation: "Autoclaving (moist heat under pressure) reliably destroys vegetative microbes and heat-resistant bacterial endospores.",
+        wrong: {
+          A: "Boiling cannot kill bacterial endospores (some survive >1 hour).",
+          C: "Alcohol is a disinfectant/antiseptic, not a sterilant.",
+          D: "Soap and water only achieve mechanical cleaning."
+        }
+      },
+      {
+        id: 96,
+        topic: topics[6],
+        q: "Which characteristic distinguishes VIRUSES from bacteria, fungi, and parasites covered in NUR 237?",
+        options: {
+          A: "Viruses are acellular particles containing either DNA or RNA (not both) inside a protein capsid and require living host cells to replicate.",
+          B: "Viruses reproduce independently by binary fission on nutrient agar.",
+          C: "Viruses possess peptidoglycan cell walls sensitive to penicillin.",
+          D: "Viruses have 70S ribosomes and mitochondria."
+        },
+        answer: "A",
+        explanation: "Viruses are obligate intracellular, acellular agents with a DNA or RNA genome enclosed in a protein coat.",
+        wrong: {
+          B: "That describes most bacteria.",
+          C: "Viruses lack peptidoglycan and are unaffected by antibacterial antibiotics.",
+          D: "Viruses lack ribosomes and mitochondria."
+        }
+      },
+      {
+        id: 97,
+        topic: topics[6],
+        q: "Medically important FUNGI (such as Candida albicans) differ from bacteria primarily because fungi are:",
+        options: {
+          A: "Prokaryotes with peptidoglycan walls",
+          B: "Eukaryotes with chitin/ergosterol-containing cell structures",
+          C: "Acellular obligate intracellular parasites",
+          D: "Always Gram-negative rods"
+        },
+        answer: "B",
+        explanation: "Fungi are eukaryotic organisms with true nuclei and membrane-bound organelles, distinct from prokaryotic bacteria.",
+        wrong: {
+          A: "Bacteria, not fungi, are prokaryotes with peptidoglycan.",
+          C: "That describes viruses.",
+          D: "Gram-negative rods are bacteria."
+        }
+      },
+      {
+        id: 98,
+        topic: topics[6],
+        q: "What defines a NOSOCOMIAL (hospital-acquired) infection?",
+        options: {
+          A: "An infection present and symptomatic at the exact moment of hospital admission",
+          B: "An infection acquired by a patient within a healthcare facility that was neither present nor incubating at admission",
+          C: "Any hereditary genetic disorder",
+          D: "A mild cold caught at home before hospitalization"
+        },
+        answer: "B",
+        explanation: "Nosocomial infections develop during hospitalization (typically ≥48 hours after admission) and were not present or incubating on arrival.",
+        wrong: {
+          A: "That is a community-acquired infection.",
+          C: "Genetic disorders are not infectious.",
+          D: "Caught at home defines community-acquired infection."
+        }
+      },
+      {
+        id: 99,
+        topic: topics[6],
+        q: "In general medical parasitology (NUR 237), medically important parasites are broadly grouped into:",
+        options: {
+          A: "Protozoa, helminths, and ectoparasites/arthropods",
+          B: "Cocci, bacilli, and spirochetes",
+          C: "DNA viruses and RNA viruses",
+          D: "Exotoxins and endotoxins"
+        },
+        answer: "A",
+        explanation: "Medical parasitology classifies parasites into unicellular protozoa (e.g., Plasmodium), multicellular helminths (e.g., hookworm), and ectoparasites/vectors.",
+        wrong: {
+          B: "Those are bacterial shapes.",
+          C: "Those are viral genome classes.",
+          D: "Those are bacterial toxin classes."
+        }
+      },
+      {
+        id: 100,
+        topic: topics[6],
+        q: "Which of the following is the SINGLE most effective and cost-efficient practice to interrupt nosocomial transmission of microbes on a nursing ward?",
+        options: {
+          A: "Proper hand hygiene before and after every patient contact",
+          B: "Prescribing broad-spectrum antibiotics to all admitted patients",
+          C: "Keeping windows permanently sealed with dry sweeping twice daily",
+          D: "Wearing the same pair of gloves between multiple patients"
+        },
+        answer: "A",
+        explanation: "Hand hygiene is universally recognized as the single most effective measure to prevent healthcare-associated infections.",
+        wrong: {
+          B: "Prophylactic broad-spectrum antibiotics drive antimicrobial resistance.",
+          C: "Poor ventilation and dry sweeping worsen airborne/droplet spread.",
+          D: "Reusing gloves between patients directly transfers pathogens."
+        }
+      }
+    ];
+
+    // ==================== STATE ====================
+    let currentIndex = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let flagged = new Array(questions.length).fill(false);
+    let totalSeconds = 100 * 60; // 100 minutes
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+    let examSubmitted = false;
+
+    // ==================== START / TIMER ====================
+    function startExam() {
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('exam-header').classList.remove('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+      buildNavigatorGrid();
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(remainingSeconds / 60);
+      const s = remainingSeconds % 60;
+      const display = document.getElementById('timer-display');
+      const container = document.getElementById('timer-container');
+      display.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+      container.classList.remove('border-slate-700', 'border-amber-400', 'text-amber-300', 'border-rose-500', 'text-rose-400', 'animate-pulse');
+      if (remainingSeconds <= 300) {
+        container.classList.add('border-rose-500', 'text-rose-400', 'animate-pulse');
+      } else if (remainingSeconds <= 900) {
+        container.classList.add('border-amber-400', 'text-amber-300');
+      } else {
+        container.classList.add('border-slate-700');
+      }
+    }
+
+    // ==================== QUESTION RENDERING ====================
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      document.getElementById('q-number-badge').textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      document.getElementById('q-topic-badge').textContent = q.topic;
+      document.getElementById('q-stem').textContent = q.q;
+
+      // Progress bar
+      const pct = ((currentIndex + 1) / questions.length) * 100;
+      document.getElementById('exam-progress-bar').style.width = `${pct}%`;
+
+      // Flag button state
+      const flagBtn = document.getElementById('flag-btn');
+      const flagText = document.getElementById('flag-btn-text');
+      if (flagged[currentIndex]) {
+        flagBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-100 text-amber-800 text-xs font-semibold transition";
+        flagText.textContent = "Flagged";
+      } else {
+        flagBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-700 text-xs font-semibold transition";
+        flagText.textContent = "Flag for Review";
+      }
+
+      // Options
+      const optsContainer = document.getElementById('q-options');
+      optsContainer.innerHTML = '';
+      ['A', 'B', 'C', 'D'].forEach(letter => {
+        const isSelected = userAnswers[currentIndex] === letter;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectOption(letter);
+        btn.className = `option-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 ${
+          isSelected
+            ? 'selected border-teal-600 bg-teal-50 shadow-sm'
+            : 'border-slate-200 bg-white'
+        }`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-xs font-bold border ${
+            isSelected
+              ? 'bg-teal-600 text-white border-teal-600'
+              : 'bg-slate-100 text-slate-700 border-slate-300'
+          }">${letter}</span>
+          <span class="text-sm sm:text-base text-slate-800 leading-snug pt-0.5">${q.options[letter]}</span>
+        `;
+        optsContainer.appendChild(btn);
+      });
+
+      // Nav buttons
+      document.getElementById('prev-btn').disabled = currentIndex === 0;
+      const nextBtn = document.getElementById('next-btn');
+      if (currentIndex === questions.length - 1) {
+        nextBtn.textContent = 'Finish & Review';
+        nextBtn.onclick = openSubmitModal;
+      } else {
+        nextBtn.innerHTML = `Next <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`;
+        nextBtn.onclick = nextQuestion;
+      }
+
+      updateNavigatorGrid();
+      updateHeaderCounts();
+    }
+
+    function selectOption(letter) {
+      userAnswers[currentIndex] = letter;
+      renderQuestion();
+    }
+
+    function clearAnswer() {
+      userAnswers[currentIndex] = null;
+      renderQuestion();
+    }
+
+    function toggleFlag() {
+      flagged[currentIndex] = !flagged[currentIndex];
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      renderQuestion();
+      if (window.innerWidth < 1024) {
+        document.getElementById('navigator-sidebar').classList.add('hidden');
+      }
+    }
+
+    // ==================== NAVIGATOR GRID ====================
+    function buildNavigatorGrid() {
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = '';
+      for (let i = 0; i < questions.length; i++) {
+        const b = document.createElement('button');
+        b.id = `nav-btn-${i}`;
+        b.textContent = i + 1;
+        b.onclick = () => jumpToQuestion(i);
+        b.className = 'nav-btn h-8 rounded-lg text-xs font-bold border';
+        grid.appendChild(b);
+      }
+    }
+
+    function updateNavigatorGrid() {
+      for (let i = 0; i < questions.length; i++) {
+        const b = document.getElementById(`nav-btn-${i}`);
+        if (!b) continue;
+        if (i === currentIndex) {
+          b.className = 'nav-btn h-8 rounded-lg text-xs font-bold bg-slate-900 text-white border-slate-900 ring-2 ring-teal-400';
+        } else if (flagged[i]) {
+          b.className = 'nav-btn h-8 rounded-lg text-xs font-bold bg-amber-400 text-slate-900 border-amber-500';
+        } else if (userAnswers[i] !== null) {
+          b.className = 'nav-btn h-8 rounded-lg text-xs font-bold bg-teal-500 text-white border-teal-600';
+        } else {
+          b.className = 'nav-btn h-8 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border-slate-300';
+        }
+      }
+    }
+
+    function updateHeaderCounts() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      document.getElementById('header-answered-count').textContent = answered;
+    }
+
+    function toggleNavigator() {
+      const sidebar = document.getElementById('navigator-sidebar');
+      sidebar.classList.toggle('hidden');
+    }
+
+    // ==================== SUBMIT MODAL & MARKING ====================
+    function openSubmitModal() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const unanswered = questions.length - answered;
+      const flagCount = flagged.filter(Boolean).length;
+      document.getElementById('modal-answered').textContent = answered;
+      document.getElementById('modal-unanswered').textContent = unanswered;
+      document.getElementById('modal-flagged').textContent = flagCount;
+      document.getElementById('submit-modal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function getUCCGrade(pct) {
+      if (pct >= 80) return 'A';
+      if (pct >= 75) return 'B+';
+      if (pct >= 70) return 'B';
+      if (pct >= 65) return 'C+';
+      if (pct >= 60) return 'C';
+      if (pct >= 55) return 'D+';
+      if (pct >= 50) return 'D';
+      return 'E';
+    }
+
+    function submitExam() {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      clearInterval(timerInterval);
+      closeSubmitModal();
+
+      document.getElementById('exam-header').classList.add('hidden');
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('results-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Calculate score & time taken
+      let correct = 0, incorrect = 0, unanswered = 0;
+      const topicStats = {};
+      topics.forEach(t => topicStats[t] = { total: 0, correct: 0 });
+
+      questions.forEach((q, idx) => {
+        topicStats[q.topic].total++;
+        const ans = userAnswers[idx];
+        if (ans === null) {
+          unanswered++;
+        } else if (ans === q.answer) {
+          correct++;
+          topicStats[q.topic].correct++;
+        } else {
+          incorrect++;
+        }
+      });
+
+      const pct = Math.round((correct / questions.length) * 100);
+      const elapsed = totalSeconds - remainingSeconds;
+      const em = Math.floor(elapsed / 60);
+      const es = elapsed % 60;
+
+      document.getElementById('report-percentage').textContent = `${pct}%`;
+      document.getElementById('report-grade').textContent = getUCCGrade(pct);
+      document.getElementById('report-correct').textContent = correct;
+      document.getElementById('report-incorrect').textContent = incorrect;
+      document.getElementById('report-unanswered').textContent = unanswered;
+      document.getElementById('report-time-taken').textContent = `Time Taken: ${String(em).padStart(2, '0')}m ${String(es).padStart(2, '0')}s of 100m 00s`;
+
+      // Render Topic Breakdown
+      const listEl = document.getElementById('topic-breakdown-list');
+      listEl.innerHTML = '';
+      const weakTopics = [];
+
+      topics.forEach(t => {
+        const st = topicStats[t];
+        const tPct = Math.round((st.correct / st.total) * 100);
+        let barColor = 'bg-emerald-500', badge = 'Strong', badgeCls = 'bg-emerald-100 text-emerald-800';
+        if (tPct < 50) {
+          barColor = 'bg-rose-500';
+          badge = 'Needs Revision';
+          badgeCls = 'bg-rose-100 text-rose-800';
+          weakTopics.push(`${t} (${tPct}%)`);
+        } else if (tPct < 70) {
+          barColor = 'bg-amber-500';
+          badge = 'Moderate';
+          badgeCls = 'bg-amber-100 text-amber-800';
+        }
+
+        const row = document.createElement('div');
+        row.className = 'space-y-1.5';
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span class="font-semibold text-slate-800">${t}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-600">${st.correct}/${st.total} (${tPct}%)</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">${badge}</span>
+            </div>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div class="${barColor} h-3 rounded-full transition-all duration-500" style="width: ${tPct}%"></div>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      // Weak topics callout
+      const alertBox = document.getElementById('weak-topics-alert');
+      if (weakTopics.length > 0) {
+        alertBox.classList.remove('hidden');
+        alertBox.innerHTML = `<strong>Priority Revision Areas (&lt;50%):</strong> ${weakTopics.join(' • ')}`;
+      } else {
+        alertBox.classList.add('hidden');
+      }
+
+      // Populate topic filter
+      const sel = document.getElementById('filter-topic');
+      sel.innerHTML = '<option value="ALL">All Topics</option>';
+      topics.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        sel.appendChild(opt);
+      });
+
+      renderReview();
+    }
+
+    function renderReview() {
+      const topicFilter = document.getElementById('filter-topic').value;
+      const statusFilter = document.getElementById('filter-status').value;
+      const container = document.getElementById('review-list');
+      container.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const status = userAns === null ? 'unanswered' : (userAns === q.answer ? 'correct' : 'incorrect');
+        if (topicFilter !== 'ALL' && q.topic !== topicFilter) return;
+        if (statusFilter !== 'ALL' && status !== statusFilter) return;
+
+        const statusBadge =
+          status === 'correct'
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Correct</span>'
+            : status === 'incorrect'
+              ? '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">Incorrect</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">Unanswered</span>';
+
+        const card = document.createElement('div');
+        card.className = 'border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/50';
+
+        let optionsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">';
+        ['A', 'B', 'C', 'D'].forEach(letter => {
+          const isRight = letter === q.answer;
+          const isUser = letter === userAns;
+          let cls = 'bg-white border-slate-200 text-slate-700';
+          if (isRight) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+          else if (isUser && !isRight) cls = 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+
+          optionsHtml += `
+            <div class="p-3 rounded-xl border ${cls} text-sm flex items-start gap-2">
+              <span class="font-bold">${letter}.</span>
+              <span>${q.options[letter]}</span>
+              ${isRight ? '<span class="ml-auto text-emerald-600 text-xs font-bold shrink-0">✓ Answer</span>' : ''}
+              ${isUser && !isRight ? '<span class="ml-auto text-rose-600 text-xs font-bold shrink-0">✗ Yours</span>' : ''}
+            </div>
+          `;
+        });
+        optionsHtml += '</div>';
+
+        let wrongHtml = '';
+        ['A', 'B', 'C', 'D'].forEach(letter => {
+          if (letter !== q.answer && q.wrong && q.wrong[letter]) {
+            wrongHtml += `<li><strong>Option ${letter}:</strong> ${q.wrong[letter]}</li>`;
+          }
+        });
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-xs font-bold">Q${q.id}</span>
+              <span class="text-xs font-semibold text-teal-700">${q.topic}</span>
+            </div>
+            ${statusBadge}
+          </div>
+          <p class="text-sm sm:text-base font-medium text-slate-900 whitespace-pre-line">${q.q}</p>
+          ${optionsHtml}
+          <div class="bg-white border border-emerald-200 rounded-xl p-4 text-sm space-y-2">
+            <p class="text-emerald-900"><strong class="text-emerald-700">Why ${q.answer} is correct:</strong> ${q.explanation}</p>
+            <div class="text-slate-600 text-xs pt-2 border-t border-slate-100">
+              <strong class="text-slate-800 block mb-1">Why the other options are incorrect:</strong>
+              <ul class="list-disc list-inside space-y-1">${wrongHtml}</ul>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (container.innerHTML === '') {
+        container.innerHTML = '<p class="text-center text-sm text-slate-500 py-8">No questions match the selected filters.</p>';
+      }
+    }
+
+    function retakeExam() {
+      currentIndex = 0;
+      userAnswers = new Array(questions.length).fill(null);
+      flagged = new Array(questions.length).fill(false);
+      remainingSeconds = totalSeconds;
+      examSubmitted = false;
+      document.getElementById('results-screen').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
